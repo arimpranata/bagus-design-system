@@ -173,7 +173,7 @@ function bagus_event_alt_lookup( $src ) {
 		array(
 			'bagusagropelaga'    => array( 'bap1' => 'Nyepi', 'bap2' => 'Galungan & Kuningan', 'bj1' => 'Nyepi', 'bj2' => 'Galungan & Kuningan', 'bj3' => 'Bali Vegan Festival', 'bj4' => 'Ubud Writers & Readers Festival' ),
 			'bagusjati'          => array( 'bj1' => 'Nyepi', 'bj2' => 'Galungan & Kuningan', 'bj3' => 'Bali Vegan Festival', 'bj4' => 'Ubud Writers & Readers Festival' ),
-			'puribaguscandidasa' => array( 'pbc1' => 'Nyepi', 'pbc2' => 'Galungan & Kuningan', 'pbc3' => 'Seraya Culture Festival', 'pbc4' => 'Taman Sukasada Ujung Festival', '2026/05/3' => 'Tenganan Pegringsingan Culture Festival', '2026/05/4' => 'Karangasem Festival', '2026/05/5' => 'Gebug Seraya Festival' ),
+			'puribaguscandidasa' => array( 'pbc1' => 'Nyepi', 'pbc2' => 'Galungan & Kuningan', 'pbc3' => 'Seraya Culture Festival', 'pbc4' => 'Taman Sukasada Ujung Festival', '2026/05/3' => 'Tenganan Pegringsingan Culture Festival', '2026/05/4' => 'Karangasem Festival', '2026/05/5' => 'Gebug Seraya Festival', '2026/05/6' => 'Tulamben Ocean Harmony Festival' ),
 			'puribaguslovina'    => array( 'pbl1' => 'Nyepi', 'pbl2' => 'Galungan & Kuningan', 'pbl3' => 'Pemuteran Bay Festival' ),
 			'puribagusmanggis'   => array( '2026/05/1' => 'Nyepi', '2026/05/2' => 'Galungan & Kuningan', '2026/05/3' => 'Tenganan Pegringsingan Culture Festival', '2026/05/4' => 'Karangasem Festival', '2026/05/5' => 'Gebug Seraya Festival', '2026/05/6' => 'Tulamben Ocean Harmony Festival' ),
 		)
@@ -247,6 +247,12 @@ add_filter(
 		$tail = preg_replace_callback(
 			$fig,
 			fn( $f ) => preg_match( '/<img[^>]*src="[^"]*(calendar|calender|event)[^"]*"/i', $f[0] ) ? $add( $f[0] ) : $f[0],
+			$tail
+		);
+		// A lone "Read more" button right after the posters (each poster has its own): removed, as on the other sites.
+		$tail = preg_replace_callback(
+			'#(event-actions.*?)(<div class="wp-block-buttons[^"]*"[^>]*>\s*<div class="wp-block-button[^"]*"[^>]*>\s*<a[^>]*>\s*(?:read\s*more|selengkapnya)\s*(?:&rarr;|→)?\s*</a>\s*</div>\s*</div>)#is',
+			static fn( $m ) => preg_match( '#<(?:p|h[1-6]|img|ul|ol|table)\b#i', substr( $m[1], strrpos( $m[1], 'event-actions' ) ) ) ? $m[0] : $m[1],
 			$tail
 		);
 		return $head . $tail;
