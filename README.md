@@ -12,3 +12,18 @@ This repository is the update server: the installed plugin (3.6.0+) reads `updat
 
 ## Bagus theme (builder-free)
 `bagus-theme.zip` + `theme-update.json` = update server for the Bagus theme (1.1.0+). Same release steps: replace the zip, raise `version`, commit to `main`.
+
+## Updates from the WordPress dashboard
+
+| Package | Zip | Manifest | Source |
+|---|---|---|---|
+| Bagus theme | `bagus-theme.zip` | `theme-update.json` | `source/theme-bagus` |
+| Bagus Booking Forms plugin | `bagus-forms.zip` | `forms-update.json` | `source/bagus-forms` |
+| Bagus Migration plugin | `bagus-migration.zip` | `migration-update.json` | `source/bagus-migration` |
+
+Each site reads the manifest every 6 hours (Dashboard → Updates → "Check again" reads it at once).
+When `version` in a manifest is newer than the installed one, WordPress offers "Update now",
+and installs it by itself when auto-updates are enabled for that theme or plugin.
+
+To release: bump the version in the code, rebuild the zip, then bump `version` in the matching manifest and push to `main`.
+Plugins older than Forms 1.2.1 / Migration 1.8.2 have no updater: upload those zips once by hand (Plugins → Add New → Upload → Replace current).

@@ -1,0 +1,8 @@
+/* Block editor preview — mirrors the front-end typography. */
+:root { --c-primary:#4f5a28; --c-accent:#c99a5b; --c-ink:#1f1d1a; --c-surface:#f6f2ea; --f-head:"Cormorant Garamond", Georgia, serif; --f-body:Jost, system-ui, sans-serif; }
+body { font-family: var(--f-body); color: var(--c-ink); background: var(--c-surface); line-height: 1.7; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--f-head); font-weight: 500; line-height: 1.1; }
+a { color: var(--c-primary); }
+.is-style-kicker { font-family: var(--f-body) !important; font-size: .78rem !important; letter-spacing: .32em; text-transform: uppercase; color: var(--c-primary); }
+.wp-block-group.is-style-card { background: #fff; border-radius: 18px; padding: 32px; }
+.wp-block-gallery.is-style-swipe, .wp-block-columns.is-style-swipe { flex-wrap: nowrap !important; overflow-x: auto; }
