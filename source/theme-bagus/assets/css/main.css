@@ -2139,11 +2139,10 @@ body:has(.site-main) { isolation: isolate; }
 .mpill__count { margin-left: 8px; font-size: .84rem; line-height: 20px; letter-spacing: .02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Under a row of cards the capsule sits centred below it. */
 .carousel:not(.carousel--media) > .carousel__markers.mpill { width: max-content; max-width: 100%; margin-inline: auto; }
-/* Villa cards: the photo count is already in the other corner. */
+/* Villa cards: a narrower capsule. */
 .villa-card .mpill, .villa-card .mpill:has(button:nth-child(12)) { --mpill-w: 14px; }
 .villa-card .mpill { padding: 4px 8px; }
 .villa-card .mpill button, .villa-card .mpill:has(button:nth-child(12)) button { width: 16px !important; }
-.villa-card .mpill__count { display: none; }
 
 /* ===== 1.21.0: shimmer + spinner until a slider / gallery picture is in ===== */
 .img-wait { position: relative; overflow: hidden; background: color-mix(in oklab, var(--c-primary) 10%, #eee9e0); }
@@ -2163,3 +2162,17 @@ body:has(.site-main) { isolation: isolate; }
 /* Several cards in view: the dots are scroll stops, so "2 / 3" would read as a number of cards. */
 .carousel.has-peers > .carousel__markers.mpill { padding-inline: 10px; }
 .carousel.has-peers > .carousel__markers .mpill__count { display: none; }
+
+/* ===== 1.22.1: villa list — light capsule, dark dots, photo count like the other sliders ===== */
+.carousel--villas .carousel__markers.mpill { color: var(--c-ink); background: rgb(255 255 255 / .8) !important; }
+.carousel--villas .mpill button::before { background: currentColor !important; opacity: .32 !important; }
+.carousel--villas .mpill button:hover::before { opacity: .7 !important; }
+.carousel--villas .mpill button.is-edge::before { opacity: .22 !important; }
+.carousel--villas .mpill button[aria-current="true"]::before { opacity: 0 !important; }
+.carousel--villas .mpill button:focus-visible { outline-color: currentColor; }
+.carousel--villas .mpill__blob { background: var(--c-primary-text, var(--c-primary)); }
+.villa-card .mpill { padding: 3px 11px 3px 7px; }
+.villa-card .mpill__count { margin-left: 5px; font-size: .78rem; }
+/* Event without a poster: its dates are plain text above the buttons, not WordPress's caption over the picture. */
+.wp-block-gallery.has-nested-images.bagus-events figure.wp-block-image > .bagus-event__dates { position: static; padding: 0; background: none; color: var(--c-muted); text-shadow: none; }
+.wp-block-gallery.has-nested-images.bagus-events figure.wp-block-image:has(> .bagus-event__dates)::before { content: none; }

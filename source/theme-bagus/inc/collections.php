@@ -432,17 +432,17 @@ function bagus_events_all( $show_past = false ) {
 	return $all;
 }
 
-/** One preset event: light poster, dates as text, buttons. */
+/** One preset event: light poster and buttons. The poster shows the dates; the alt text says them to screen readers. */
 function bagus_events_preset_html( $e, $reserve ) {
+	$alt  = $e['title'] . ( empty( $e['dates'] ) ? '' : ', ' . $e['dates'] );
 	$base = get_template_directory_uri() . '/assets/img/' . $e['image'];
 	// A full URL is a poster from the site's own media library (its smaller copies are used).
 	$img  = preg_match( '#^https?://#', $e['image'] )
-		? bagus_img( $e['image'], $e['title'], array( 'sizes' => '(min-width: 782px) 50vw, 100vw' ), 'large' )
-		: '<img src="' . esc_url( $base . '-1600.webp' ) . '" srcset="' . esc_attr( esc_url( $base . '-900.webp' ) . ' 900w, ' . esc_url( $base . '-1600.webp' ) . ' 1600w' ) . '" sizes="(min-width: 782px) 50vw, 100vw" width="1600" height="611" loading="lazy" decoding="async" alt="' . esc_attr( $e['title'] ) . '">';
+		? bagus_img( $e['image'], $alt, array( 'sizes' => '(min-width: 782px) 50vw, 100vw' ), 'large' )
+		: '<img src="' . esc_url( $base . '-1600.webp' ) . '" srcset="' . esc_attr( esc_url( $base . '-900.webp' ) . ' 900w, ' . esc_url( $base . '-1600.webp' ) . ' 1600w' ) . '" sizes="(min-width: 782px) 50vw, 100vw" width="1600" height="611" loading="lazy" decoding="async" alt="' . esc_attr( $alt ) . '">';
 	$btn  = fn( $url, $style, $label ) => $url ? '<a class="btn btn--' . $style . ' btn--sm"' . bagus_link_attrs( $url ) . ' aria-label="' . esc_attr( $label . ': ' . $e['title'] ) . '"><span>' . esc_html( $label ) . '</span></a>' : '';
 	return '<figure class="wp-block-image has-event-actions">'
 		. $img
-		. ( empty( $e['dates'] ) ? '' : '<figcaption class="wp-element-caption bagus-event__dates">' . esc_html( $e['dates'] ) . '</figcaption>' )
 		. '<div class="event-actions">' . $btn( $e['more'] ?? '', 'outline', __( 'Read more', 'bagus' ) ) . $btn( $e['book'] ?? $reserve, 'primary', __( 'Book now', 'bagus' ) ) . '</div></figure>';
 }
 
@@ -482,8 +482,8 @@ function bagus_events_html( $posts ) {
 		$book  = $book ? $book : $reserve;
 		$dates = (string) get_post_meta( $p->ID, '_bagus_dates', true );
 		$out  .= '<figure class="wp-block-image has-event-actions">';
-		$out  .= $src ? bagus_img( $src, $title, array( 'sizes' => '(min-width: 782px) 50vw, 100vw' ), 'large' ) : '<h3 class="bagus-event__title">' . esc_html( $title ) . '</h3>';
-		if ( $dates ) {
+		$out  .= $src ? bagus_img( $src, $title . ( $dates ? ', ' . $dates : '' ), array( 'sizes' => '(min-width: 782px) 50vw, 100vw' ), 'large' ) : '<h3 class="bagus-event__title">' . esc_html( $title ) . '</h3>';
+		if ( $dates && ! $src ) { // A poster already shows its dates.
 			$out .= '<figcaption class="wp-element-caption bagus-event__dates">' . esc_html( $dates ) . '</figcaption>';
 		}
 		$out .= '<div class="event-actions">';
