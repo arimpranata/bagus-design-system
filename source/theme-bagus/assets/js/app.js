@@ -6,6 +6,7 @@ import { initReveal, initMagnetic } from './lib/motion.js';
 import { initCarousels } from './lib/carousel.js';
 import { initDrawer, initSheets } from './lib/overlays.js';
 import { initLightbox } from './lib/lightbox.js';
+import { initImageLoaders } from './lib/loader.js';
 import {
 	initScrollState,
 	initMenus,
@@ -68,6 +69,7 @@ const run = (fn) => {
 	initDrawer,
 	initSheets,
 	initContentGalleries,
+	initImageLoaders,
 	initCarousels,
 	initLightbox,
 	initSlideshows,

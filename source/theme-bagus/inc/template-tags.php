@@ -243,7 +243,10 @@ function bagus_logo( $context = 'header' ) {
 	if ( $logo_id && ! empty( $brand['logo_replaces'] ) && 0 === strpos( wp_basename( (string) get_attached_file( (int) $logo_id ) ), $brand['logo_replaces'] ) ) {
 		$logo_id = 0;
 	}
-	if ( $logo_id ) {
+	$white = ! empty( $brand['logo_white_text'] ) ? bagus_white_text_logo( $logo_id ? (int) $logo_id : bagus_attachment_id_from_url( $brand['logo'] ?? '' ) ) : null;
+	if ( $white ) {
+		printf( '<img src="%1$s" alt="%2$s" class="brand__img" decoding="async" width="%3$d" height="%4$d">', esc_url( $white[0] ), esc_attr( $brand['logo_alt'] ?? $name ), (int) $white[1], (int) $white[2] );
+	} elseif ( $logo_id ) {
 		echo bagus_img( (int) $logo_id, $brand['logo_alt'] ?? $name, array( 'loading' => 'eager', 'sizes' => max( 160, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) ) . 'px', 'class' => 'brand__img' ), 'medium' ); // phpcs:ignore
 	} elseif ( ! empty( $brand['logo'] ) ) {
 		list( $w, $h ) = $brand['logo_size'] ?? array( 254, 150 );

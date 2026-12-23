@@ -42,7 +42,6 @@ if ( ! empty( $d['video'] ) ) {
 		<div class="hero__player" data-hero-player hidden>
 			<button type="button" class="hero__pbtn" data-player="play" aria-label="<?php esc_attr_e( 'Pause video', 'bagus' ); ?>" data-label-play="<?php esc_attr_e( 'Play video', 'bagus' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause video', 'bagus' ); ?>"><?php echo bagus_icon( 'pause' ); // phpcs:ignore ?><?php echo bagus_icon( 'play' ); // phpcs:ignore ?></button>
 			<button type="button" class="hero__pbtn" data-player="sound" aria-label="<?php esc_attr_e( 'Turn sound on', 'bagus' ); ?>" data-label-on="<?php esc_attr_e( 'Turn sound on', 'bagus' ); ?>" data-label-off="<?php esc_attr_e( 'Mute', 'bagus' ); ?>"><?php echo bagus_icon( 'muted' ); // phpcs:ignore ?><?php echo bagus_icon( 'sound' ); // phpcs:ignore ?></button>
-			<button type="button" class="hero__pbtn" data-player="full" aria-label="<?php esc_attr_e( 'Full screen', 'bagus' ); ?>"><?php echo bagus_icon( 'expand' ); // phpcs:ignore ?></button>
 		</div>
 	<?php endif; ?>
 	<div class="hero__veil" aria-hidden="true"></div>

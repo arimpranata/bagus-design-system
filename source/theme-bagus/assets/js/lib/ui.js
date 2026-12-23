@@ -5,6 +5,7 @@
 
 import { reducedMotion } from './motion.js';
 import { attachPill } from './pill.js';
+import { hydrate, isReady } from './loader.js';
 import { openSheet } from './overlays.js';
 
 /* ---------- Header + app bar: scrolled / hide-on-scroll-down ---------- */
@@ -78,14 +79,6 @@ export function initSlideshows() {
 	document.querySelectorAll('[data-slideshow]:not([data-bound])').forEach((show) => {
 		show.dataset.bound = '1';
 		const imgs = [...show.querySelectorAll('.kenburns__img')];
-		const load = (img) => {
-			if (img?.dataset.src) {
-				if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-				img.src = img.dataset.src;
-				delete img.dataset.src;
-				delete img.dataset.srcset;
-			}
-		};
 		// Keep heads in frame: when a wide band shows only a thin strip of a photo,
 		// take that strip from the upper part (people's faces sit there), not the middle.
 		const focus = (img) => {
@@ -122,16 +115,26 @@ export function initSlideshows() {
 		show.append(nav);
 		attachPill(nav);
 		const goTo = (k) => {
-			imgs[i].classList.remove('is-active');
 			i = k;
-			load(imgs[i]);
-			imgs[i].classList.add('is-active');
-			imgs[(i + 1) % imgs.length].loading = 'eager'; // warm the next frame
-			load(imgs[(i + 1) % imgs.length]);
+			const img = imgs[k];
+			hydrate(img);
+			// The photo on screen stays until the next one is in (spinner meanwhile), so no black frame.
+			const swap = () => {
+				if (i !== k) return;
+				show.classList.remove('is-buffering');
+				imgs.forEach((el) => el.classList.toggle('is-active', el === img));
+				hydrate(imgs[(k + 1) % imgs.length]); // warm the next frame
+			};
+			if (isReady(img)) swap();
+			else {
+				show.classList.add('is-buffering');
+				img.addEventListener('load', swap, { once: true });
+				img.addEventListener('error', swap, { once: true });
+			}
 			dots.forEach((d, n) => d.setAttribute('aria-current', n === i ? 'true' : 'false'));
 		};
-		const step = () => goTo((i + 1) % imgs.length);
-		if (imgs.length > 1) setTimeout(() => load(imgs[1]), 2500);
+		const step = () => { if (!show.classList.contains('is-buffering')) goTo((i + 1) % imgs.length); };
+		setTimeout(() => hydrate(imgs[1]), 2500);
 		const run = () => {
 			clearInterval(timer);
 			timer = !paused && visible && !document.hidden ? setInterval(step, delay) : 0;
@@ -425,8 +428,8 @@ export function initHeroVideo() {
 		let el;
 		if (type === 'youtube') {
 			el = document.createElement('iframe');
-			el.src = `https://www.youtube-nocookie.com/embed/${src}?autoplay=1&mute=1&loop=1&playlist=${src}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-			el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+			el.src = `https://www.youtube-nocookie.com/embed/${src}?autoplay=1&mute=1&loop=1&playlist=${src}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&enablejsapi=1&fs=0&origin=${encodeURIComponent(location.origin)}`;
+			el.allow = 'autoplay; encrypted-media; picture-in-picture';
 			el.title = 'Background video';
 			el.tabIndex = -1;
 			// Only reveal the video once YouTube reports it is actually playing;
@@ -489,7 +492,7 @@ export function initExpandPanels() {
 }
 
 /**
- * Hero video controls (play/pause, sound, full screen) for the YouTube or MP4 background.
+ * Hero video controls (play/pause, sound) for the YouTube or MP4 background.
  * Shown once the video really plays; YouTube is driven through its iframe postMessage API.
  */
 let playerBound = false;
@@ -551,13 +554,6 @@ function player(el, type, playing) {
 		bar.dataset.sound = muted ? '1' : '0';
 		snd.setAttribute('aria-label', muted ? snd.dataset.labelOff : snd.dataset.labelOn);
 		if (muted && bar.dataset.playing !== '1') p.click();
-	});
-	const full = btn('full');
-	const canFull = document.fullscreenEnabled || document.webkitFullscreenEnabled;
-	if (!canFull) { full.hidden = true; return; }
-	full.addEventListener('click', () => {
-		const req = el.requestFullscreen || el.webkitRequestFullscreen;
-		if (req) req.call(el);
 	});
 }
 

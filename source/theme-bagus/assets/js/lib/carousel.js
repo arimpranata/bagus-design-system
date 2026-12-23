@@ -44,8 +44,12 @@ export function initCarousel(root) {
 		return b;
 	});
 
-	// Photo sliders (villa cards …) get the morphing-pill dots.
-	if (markerNav && (root.classList.contains('carousel--media') || root.closest('.sheet--welcome'))) attachPill(markerNav);
+	if (markerNav) attachPill(markerNav);
+
+	// Browsers only fetch lazy pictures that are in view, so nothing extra loads up front. Once
+	// the slider moves (or is about to), the next photo is fetched ahead.
+	const warm = (i) => slides[i]?.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+	root.addEventListener('pointerenter', () => warm(current + 1), { once: true });
 
 	let pending = null; // target index of a scripted scroll in flight
 	let current = -1;
@@ -86,6 +90,7 @@ export function initCarousel(root) {
 		if (i === current) return;
 		current = i;
 		markers.forEach((m, k) => m.setAttribute('aria-current', k === i ? 'true' : 'false'));
+		if (i > 0) warm(i + 1);
 	}
 
 	function go(i) {

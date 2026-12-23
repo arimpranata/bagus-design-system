@@ -26,6 +26,7 @@ return array(
 		'tagline' => 'Health and Wellbeing Retreat',
 		'logo'    => $u . '2024/06/logobjnew.png',
 		'logo_alt'=> 'Icon Bagus Jati',
+		'logo_white_text' => true, // The black lettering is unreadable on the brown menu bar (inc/logo.php).
 		'credit'  => 'Website developed and maintained by Lightandpulse',
 	),
 

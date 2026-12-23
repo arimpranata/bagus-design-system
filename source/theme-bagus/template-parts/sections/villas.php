@@ -29,7 +29,7 @@ $d = $args['data'];
 					foreach ( $v['images'] as $j => $img ) {
 						$full     = bagus_image_attrs( $img[0], 'full' )['src'];
 						$photos[] = '<figure class="media-slide"><a href="' . esc_url( $full ) . '" data-lightbox-item aria-label="' . esc_attr__( 'View larger image', 'bagus' ) . '">'
-							. bagus_img( $img[0], $img[1], array( 'sizes' => '(min-width: 1024px) 33vw, 86vw' ) + ( $j ? array( 'fetchpriority' => 'low' ) : array() ), 'bagus-wide' )
+							. bagus_img( $img[0], $img[1], array( 'sizes' => '(min-width: 1024px) 33vw, 86vw' ), 'bagus-wide' )
 							. '</a></figure>';
 					}
 					/* translators: %s: villa name */

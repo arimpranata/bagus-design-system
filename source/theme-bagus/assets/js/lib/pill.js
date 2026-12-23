@@ -1,5 +1,5 @@
 /**
- * "Morphing Pill" slide dots: a frosted capsule, centred under the picture.
+ * Slide dots: a dark translucent capsule with the dots and a "3 / 9" counter.
  * The active dot is a pill that stretches toward the next slide, then settles there.
  * Works on any nav whose buttons get aria-current="true" for the active slide.
  */
@@ -11,6 +11,12 @@ export function attachPill(nav) {
 	blob.className = 'mpill__blob';
 	blob.setAttribute('aria-hidden', 'true');
 	nav.prepend(blob);
+	const count = document.createElement('span');
+	count.className = 'mpill__count';
+	count.setAttribute('aria-hidden', 'true');
+	const text = document.createTextNode(''); // its data changes, not the child list, so the observer below stays quiet
+	count.append(text);
+	nav.append(count);
 	// A mouse/touch press must not focus the dot: focusing would scroll the outer
 	// carousel (villa list) to bring the card into view. Keyboard focus still works.
 	nav.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
@@ -35,6 +41,7 @@ export function attachPill(nav) {
 		const list = dots();
 		const i = list.findIndex((b) => b.getAttribute('aria-current') === 'true');
 		if (i < 0) return;
+		text.data = `${i + 1} / ${list.length}`;
 		const shifted = list.length > MAX && (list[i].hidden || list[i].classList.contains('is-edge'));
 		windowed(list, i);
 		if (shifted) instant = true; // the window moved: jump, don't stretch across it
