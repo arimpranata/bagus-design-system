@@ -239,10 +239,15 @@ function bagus_logo( $context = 'header' ) {
 	$name  = $brand['name'] ? $brand['name'] : get_bloginfo( 'name' );
 	echo '<a class="brand brand--' . esc_attr( $context ) . '" href="' . esc_url( home_url( '/' ) ) . '" rel="home" aria-label="' . esc_attr( $name ) . '">';
 	$logo_id = get_theme_mod( 'custom_logo' );
+	// An outdated logo still set under Site Identity gives way to the preset's new one; any other upload wins.
+	if ( $logo_id && ! empty( $brand['logo_replaces'] ) && 0 === strpos( wp_basename( (string) get_attached_file( (int) $logo_id ) ), $brand['logo_replaces'] ) ) {
+		$logo_id = 0;
+	}
 	if ( $logo_id ) {
 		echo bagus_img( (int) $logo_id, $brand['logo_alt'] ?? $name, array( 'loading' => 'eager', 'sizes' => max( 160, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) ) . 'px', 'class' => 'brand__img' ), 'medium' ); // phpcs:ignore
 	} elseif ( ! empty( $brand['logo'] ) ) {
-		echo bagus_img( $brand['logo'], $brand['logo_alt'] ?? $name, array( 'loading' => 'eager', 'sizes' => max( 160, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) ) . 'px', 'class' => 'brand__img', 'width' => 254, 'height' => 150 ), 'medium' ); // phpcs:ignore
+		list( $w, $h ) = $brand['logo_size'] ?? array( 254, 150 );
+		echo bagus_img( $brand['logo'], $brand['logo_alt'] ?? $name, array( 'loading' => 'eager', 'sizes' => max( 160, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) ) . 'px', 'class' => 'brand__img', 'width' => $w, 'height' => $h ), 'medium' ); // phpcs:ignore
 	} else {
 		echo '<span class="brand__text">' . esc_html( $name ) . '</span>';
 	}

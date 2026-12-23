@@ -1,6 +1,6 @@
 <?php
 /**
- * Content preset: Puri Bagus Manggis — A Villa Resort in a Balinese Village.
+ * Content preset: Puri Bagus Manggis — A Hidden Gem Retreat.
  *
  * Texts, images, links and menu carried over from the live puribagusmanggis.com homepage
  * (extracted automatically; check and adjust in this file or in the Customizer).
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'page_bg' => 'leaves', // Same fixed page background as bagusjati.com.
-	'label' => 'Puri Bagus Manggis — A Villa Resort in a Balinese Village',
+	'label' => 'Puri Bagus Manggis — A Hidden Gem Retreat',
 	'colors' => array(
 		'primary' => '#653475',
 		'secondary' => '#653475',
@@ -20,7 +20,10 @@ return array(
 	'brand' => array(
 		'name' => 'Puri Bagus Manggis',
 		'tagline' => 'Experience The Essence Of Bali',
-		'logo' => 'https://puribagusmanggis.com/storage/2025/01/logoclea.png',
+		// Same layout as the Puri Bagus Candidasa logo: temple on the left, name on two lines.
+		'logo' => get_template_directory_uri() . '/assets/img/logo-puri-bagus-manggis.png',
+		'logo_size' => array( 1080, 264 ),
+		'logo_replaces' => 'logoclea', // Old one-line logo, also when it is still set under Site Identity.
 		'logo_alt' => 'Puri Bagus Manggis',
 		'credit' => 'Website by Bagus Discovery maintain by Lightandpulse',
 	),
@@ -517,13 +520,13 @@ return array(
 		'items' => array(
 			array(
 				'name' => 'PURI BAGUS MANGGIS',
-				'text' => 'A Villa Resort in a Balinese Village',
+				'text' => 'A Hidden Gem Retreat',
 				'url' => 'http://www.puribagusmanggis.com/',
 				'image' => 'https://puribagusmanggis.com/storage/2025/02/bagus-manggis.jpg',
 			),
 			array(
 				'name' => 'PURI BAGUS CANDIDASA',
-				'text' => 'Beach Dive Resort & Yoga Meditation Retreat',
+				'text' => 'Dive Center & Beach Retreat',
 				'url' => 'http://www.puribaguscandidasa.com/',
 				'image' => 'https://puribagusmanggis.com/storage/2025/02/candidasa.jpg',
 			),
@@ -535,13 +538,13 @@ return array(
 			),
 			array(
 				'name' => 'PURI BAGUS LOVINA',
-				'text' => 'Spa Beach Resort & Yoga Meditation Retreat',
+				'text' => 'Spa & Beach Retreat',
 				'url' => 'http://www.puribaguslovina.com/',
 				'image' => 'https://puribagusmanggis.com/storage/2025/02/lovina.jpg',
 			),
 			array(
 				'name' => 'BAGUS JATI',
-				'text' => 'Health & Wellbeing Retreat Resort',
+				'text' => 'Health & Wellbeing Retreat',
 				'url' => 'http://www.bagusjati.com/',
 				'image' => 'https://puribagusmanggis.com/storage/2025/02/7-5.jpg',
 			),
