@@ -24,6 +24,34 @@ return array(
 		'bj4' => '', // Ubud Writers & Readers Festival (Bagus Jati).
 		'calendar-event-promotion-gianyar-bj-2025-2026-selonding-event' => '', // Sacred Moon & Selonding at Bagus Jati.
 	),
+	// Shown while the page in WordPress has only its short paragraph (inc/page-content.php).
+	'page_content' => array(
+		'sustainability-commitment' => <<<'HTML'
+<h2>Our Commitment</h2>
+<p>At Bagus Agro Pelaga, sustainability is at the core of everything we do. We are guided by Tri Hita Karana, the Balinese philosophy of harmony between people, nature, and the divine. Set on 18 hectares of farmland 950 meters above sea level, we care for the land that feeds our guests and supports our community.</p>
+<h2>Organic Farming</h2>
+<p>Our organic farm covers more than 17 hectares. We grow a wide variety of fruits and vegetables without harmful chemicals. Fresh produce is harvested on site and served in our farm-to-table meals.</p>
+<h2>Environmental Stewardship</h2>
+<ul>
+<li><strong>Waste:</strong> We run active waste reduction and recycling programs.</li>
+<li><strong>Energy:</strong> Our energy conservation efforts include the use of renewable energy.</li>
+<li><strong>Water:</strong> We use water saving technologies.</li>
+<li><strong>Sourcing:</strong> We practice responsible sourcing and environmentally conscious production.</li>
+</ul>
+<h2>Community and Culture</h2>
+<p>Our farm is cultivated to support both the environment and the local community. We also introduce guests to Balinese culture through traditional massage and visits to nearby spiritual sites such as Pucak Mangu Temple.</p>
+<h2>Guest Participation</h2>
+<ul>
+<li>Explore the gardens and join hands-on farming lessons</li>
+<li>Pick your own seasonal produce straight from the field</li>
+<li>Learn about sustainable agricultural practices</li>
+<li>Respect local customs, traditions, and the natural environment</li>
+</ul>
+<h2>Our Vision</h2>
+<p>We aim to keep protecting the natural environment while supporting local communities and promoting a more sustainable future.</p>
+HTML
+		,
+	),
 	'label' => 'Bagus Agro Pelaga — Wellness Farm Resort & Lifestyle Retreat',
 	'colors' => array(
 		'primary' => '#85AA45',
