@@ -74,6 +74,7 @@ function bagus_forms_statuses() {
 		'contacted' => __( 'Contacted', 'bagus-forms' ),
 		'confirmed' => __( 'Confirmed', 'bagus-forms' ),
 		'cancelled' => __( 'Cancelled', 'bagus-forms' ),
+		'spam'      => __( 'Spam', 'bagus-forms' ),
 	);
 }
 

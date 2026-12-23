@@ -71,7 +71,7 @@ function bagus_forms_notice( $form, $uid ) {
 			'items'   => array(
 				'Legal basis:'                   => 'steps you ask for before a contract (Article 20 (2) b, Law No. 27 of 2022 on Personal Data Protection); health or diet details only with your consent (Article 20 (2) a).',
 				'Purpose:'                       => 'to answer your request, prepare a quote, hold and arrange your booking, and contact you about it.',
-				'Data:'                          => $list . '; the time of sending and the page; your IP address in hashed form for spam protection (deleted after 1 hour).',
+				'Data:'                          => $list . '; the time of sending and the page; your IP and e-mail address in hashed form for spam protection (deleted within 24 hours).',
 				'Recipients:'                    => 'our reservation and events team; this website’s hosting and e-mail providers as processors. Your data is never sold.',
 				'Retention & processing period:' => sprintf( 'kept for at most %d months from sending, or until you ask for deletion, then deleted automatically.', $months ),
 				'Your rights:'                   => 'to be informed, to access and get a copy, to correct, to delete, to withdraw consent, to restrict or object to processing, and to complain (Articles 5–14). We reply within 3 x 24 hours.',
@@ -88,7 +88,7 @@ function bagus_forms_notice( $form, $uid ) {
 			'items'   => array(
 				'Dasar pemrosesan:'                       => 'langkah yang Anda minta sebelum perjanjian (Pasal 20 ayat (2) huruf b UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi); data kesehatan atau diet hanya dengan persetujuan Anda (Pasal 20 ayat (2) huruf a).',
 				'Tujuan:'                                 => 'menjawab permintaan, menyiapkan penawaran, mengatur reservasi, dan menghubungi Anda terkait hal tersebut.',
-				'Jenis & rincian data:'                   => $list . '; waktu pengiriman dan halaman asal; alamat IP dalam bentuk tersamar untuk pencegahan spam (dihapus setelah 1 jam).',
+				'Jenis & rincian data:'                   => $list . '; waktu pengiriman dan halaman asal; alamat IP serta email dalam bentuk tersamar untuk pencegahan spam (dihapus dalam 24 jam).',
 				'Penerima:'                               => 'tim reservasi dan acara kami; penyedia hosting dan email situs ini sebagai prosesor. Data tidak dijual.',
 				'Masa retensi & jangka waktu pemrosesan:' => sprintf( 'disimpan paling lama %d bulan sejak dikirim, atau sampai Anda meminta penghapusan, lalu dihapus otomatis.', $months ),
 				'Hak Anda:'                               => 'mendapat informasi, mengakses dan memperoleh salinan, memperbaiki, menghapus, menarik persetujuan, membatasi atau menolak pemrosesan, serta mengajukan keberatan (Pasal 5–14). Permintaan dijawab paling lama 3 x 24 jam.',
@@ -335,7 +335,6 @@ function bagus_forms_render( $form ) {
 			<input type="hidden" name="bf_form" value="<?php echo esc_attr( $key ); ?>">
 			<input type="hidden" name="bf_back" value="<?php echo esc_url( home_url( add_query_arg( array() ) ) ); ?>">
 			<input type="hidden" name="bf_uid" value="<?php echo esc_attr( $uid ); ?>">
-			<input type="hidden" name="bf_t" value="<?php echo esc_attr( (string) time() ); ?>">
 			<div class="bf-hp" aria-hidden="true"><label>Company website <input type="text" name="bf_website" tabindex="-1" autocomplete="off"></label></div>
 			<?php if ( count( $steps ) > 1 ) : ?>
 				<ol class="bf-progress" hidden>
@@ -365,6 +364,7 @@ function bagus_forms_render( $form ) {
 				<legend class="bf-step__title"><?php esc_html_e( 'Review & Send', 'bagus-forms' ); ?></legend>
 				<dl class="bf-summary" data-bf-summary hidden></dl>
 				<?php echo bagus_forms_notice( $form, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<noscript><p class="bf-msg"><?php esc_html_e( 'Please turn on JavaScript to send this form, or e-mail us directly.', 'bagus-forms' ); ?></p></noscript>
 				<p class="bf-msg" role="alert" aria-live="assertive"><?php echo 'error' === $status ? esc_html__( 'Please check the form and try again.', 'bagus-forms' ) : ''; ?></p>
 				<div class="bf-nav bf-nav--send">
 					<?php if ( count( $steps ) > 1 ) : ?><button type="button" class="bf-back" data-bf-prev hidden><?php esc_html_e( 'Back', 'bagus-forms' ); ?></button><?php endif; ?>

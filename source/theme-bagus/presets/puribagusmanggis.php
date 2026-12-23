@@ -20,9 +20,10 @@ return array(
 	'brand' => array(
 		'name' => 'Puri Bagus Manggis',
 		'tagline' => 'Experience The Essence Of Bali',
-		// Same layout as the Puri Bagus Candidasa logo: temple on the left, name on two lines.
+		// The three Puri Bagus logos share one drawing: same temple, letters and size.
 		'logo' => get_template_directory_uri() . '/assets/img/logo-puri-bagus-manggis.png',
 		'logo_size' => array( 1080, 264 ),
+		'logo_uniform' => true,
 		'logo_replaces' => 'logoclea', // Old one-line logo, also when it is still set under Site Identity.
 		'logo_alt' => 'Puri Bagus Manggis',
 		'credit' => 'Website by Bagus Discovery maintain by Lightandpulse',

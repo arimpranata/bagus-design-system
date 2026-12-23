@@ -45,7 +45,7 @@ add_action(
 			'bagus_logo_footer_h' => array( __( 'Footer logo height (px)', 'bagus' ), 40, 200, __( '0 = 84 px.', 'bagus' ) ),
 		);
 		$prio = 9;
-		foreach ( $logo as $id => $l ) {
+		foreach ( bagus_logo_is_uniform() ? array() : $logo as $id => $l ) {
 			$wp->add_setting( $id, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
 			$wp->add_control( $id, array( 'label' => $l[0], 'description' => $l[3], 'section' => 'title_tagline', 'priority' => $prio++, 'type' => 'number', 'input_attrs' => array( 'min' => 0, 'max' => $l[2], 'step' => 1, 'placeholder' => '0' ) ) );
 		}

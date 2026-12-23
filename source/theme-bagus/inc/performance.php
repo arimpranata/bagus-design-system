@@ -23,3 +23,17 @@ add_filter(
 	'wp_speculation_rules_configuration',
 	fn( $config ) => is_array( $config ) ? array( 'mode' => 'prefetch', 'eagerness' => 'moderate' ) : $config
 );
+
+/**
+ * After an update, empty the LiteSpeed page cache once: cached pages would keep
+ * old scripts and forms (the forms' security check needs the new script).
+ */
+add_action(
+	'init',
+	function () {
+		if ( BAGUS_VERSION !== get_option( 'bagus_version_seen' ) ) {
+			update_option( 'bagus_version_seen', BAGUS_VERSION );
+			do_action( 'litespeed_purge_all' ); // Does nothing without the LiteSpeed Cache plugin.
+		}
+	}
+);

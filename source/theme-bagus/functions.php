@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BAGUS_VERSION', '1.21.2' );
+define( 'BAGUS_VERSION', '1.22.0' );
 define( 'BAGUS_DIR', get_template_directory() );
 define( 'BAGUS_URI', get_template_directory_uri() );
 
@@ -24,6 +24,9 @@ require BAGUS_DIR . '/inc/logo.php';
 require BAGUS_DIR . '/inc/performance.php';
 require BAGUS_DIR . '/inc/menus.php';
 require BAGUS_DIR . '/inc/seo.php';
+if ( ! function_exists( 'bagus_guard_gate' ) ) { // Same file as in Bagus Booking Forms, which loads earlier.
+	require BAGUS_DIR . '/inc/guard.php';
+}
 require BAGUS_DIR . '/inc/forms.php';
 require BAGUS_DIR . '/inc/lists.php';
 require BAGUS_DIR . '/inc/privacy.php';

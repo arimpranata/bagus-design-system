@@ -20,7 +20,11 @@ return array(
 	'brand' => array(
 		'name' => 'Puri Bagus Lovina',
 		'tagline' => 'The True Essence Of Bagus Hospitality',
-		'logo' => 'https://puribaguslovina.com/storage/2026/08/logo-web-lovina-putih-01.png',
+		// The three Puri Bagus logos share one drawing: same temple, letters and size.
+		'logo' => get_template_directory_uri() . '/assets/img/logo-puri-bagus-lovina.png',
+		'logo_size' => array( 1080, 264 ),
+		'logo_uniform' => true,
+		'logo_replaces' => 'logo-web-lovina-putih-01', // Old upload, also when it is still set under Site Identity.
 		'logo_alt' => 'Puri Bagus Lovina',
 		'credit' => 'Website by Bagus Discovery maintain by Lightandpulse',
 	),

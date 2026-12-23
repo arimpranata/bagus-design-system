@@ -144,7 +144,7 @@ add_action(
 		if ( '_bf_status' !== $key || 'bagus_entry' !== get_post_type( $post_id ) ) {
 			return;
 		}
-		if ( 'cancelled' === $value ) {
+		if ( in_array( $value, array( 'cancelled', 'spam' ), true ) ) {
 			bagus_forms_stock_restore( $post_id );
 		} elseif ( get_post_meta( $post_id, '_bf_stock_restored', true ) ) {
 			$taken = (array) get_post_meta( $post_id, '_bf_stock_taken', true );
@@ -166,7 +166,7 @@ add_action(
 add_action(
 	'before_delete_post',
 	function ( $post_id ) {
-		if ( 'bagus_entry' === get_post_type( $post_id ) && 'cancelled' !== get_post_meta( $post_id, '_bf_status', true ) ) {
+		if ( 'bagus_entry' === get_post_type( $post_id ) && ! in_array( get_post_meta( $post_id, '_bf_status', true ), array( 'cancelled', 'spam' ), true ) ) {
 			bagus_forms_stock_restore( $post_id );
 		}
 	}
