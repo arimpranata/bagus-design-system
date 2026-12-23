@@ -30,6 +30,99 @@ return array(
 		'credit'  => 'Website developed and maintained by Lightandpulse',
 	),
 
+	/*
+	 * Calendar of Events 2027 (posters in assets/img/events-2027, -900 and -1600 px).
+	 * `end` = last day shown; `runs` = days given to search engines (empty while
+	 * a date is only estimated). Edit in WordPress: Calendar of Events > add an
+	 * entry with the same name and a start date; it replaces the one below.
+	 */
+	'events' => array(
+		array(
+			'title' => 'Suwat Water Festival',
+			'image' => 'events-2027/suwat-water-festival',
+			'start' => '2027-01-01',
+			'dates' => '1 January 2027 · Desa Adat Suwat, Gianyar',
+			'place' => 'Desa Adat Suwat, Gianyar, Bali',
+			'more' => 'https://visitbali.id/property/suwat-water-festival-the-excitement-to-greet-the-new-year',
+		),
+		array(
+			'title' => 'Galungan & Kuningan',
+			'image' => 'events-2027/galungan-kuningan',
+			'start' => '2027-01-13',
+			'end' => '2027-08-21',
+			'dates' => 'Galungan: 13 January & 11 August 2027 · Kuningan: 23 January & 21 August 2027',
+			'more' => 'https://bali.com/bali/travel-guide/culture/galungan/',
+			'runs' => array( array( '2027-01-13', '2027-01-13', 'Galungan' ), array( '2027-01-23', '2027-01-23', 'Kuningan' ), array( '2027-08-11', '2027-08-11', 'Galungan' ), array( '2027-08-21', '2027-08-21', 'Kuningan' ) ),
+		),
+		array(
+			'title' => 'Nyepi',
+			'image' => 'events-2027/nyepi',
+			'start' => '2027-03-07',
+			'end' => '2027-03-09',
+			'dates' => 'Ogoh-Ogoh parades: 7 March · Nyepi: 8 March · Ngembak Geni: 9 March 2027',
+			'more' => 'https://bali.com/bali/travel-guide/culture/nyepi-balinese-new-year/',
+			'runs' => array( array( '2027-03-08', '2027-03-08' ) ),
+		),
+		array(
+			'title' => 'Bali Spirit Festival',
+			'image' => 'events-2027/bali-spirit-festival',
+			'start' => '2027-04-22',
+			'end' => '2027-04-25',
+			'dates' => '22 – 25 April 2027 · Ubud, Gianyar',
+			'place' => 'Ubud, Gianyar, Bali',
+			'more' => 'https://www.balispiritfestival.com/',
+		),
+		array(
+			'title' => 'Bali Marathon',
+			'image' => 'events-2027/bali-marathon',
+			'start' => '', // Listed last until the organiser announces the date.
+			'end' => '2027-12-31',
+			'dates' => 'Date to be announced · Gianyar Regency',
+			'place' => 'Gianyar, Bali',
+			'more' => 'https://www.maybank.co.id/maybank-marathon',
+			'runs' => array(),
+		),
+		array(
+			'title' => 'Ubud Food Festival',
+			'image' => 'events-2027/ubud-food-festival',
+			'start' => '2027-05-21',
+			'end' => '2027-05-30',
+			'dates' => 'Estimated 21 – 23 or 28 – 30 May 2027 · Ubud',
+			'place' => 'Ubud, Bali',
+			'more' => 'https://www.ubudfoodfestival.com/',
+			'runs' => array(),
+		),
+		array(
+			'title' => 'Ubud Open Studios',
+			'image' => 'events-2027/ubud-open-studios',
+			'start' => '2027-06-04',
+			'end' => '2027-06-06',
+			'dates' => 'Estimated 4 – 6 June 2027 · Art studios across Ubud',
+			'place' => 'Ubud, Bali',
+			'more' => 'https://ubudopenstudios.com/',
+			'runs' => array(),
+		),
+		array(
+			'title' => 'Ubud Village Jazz Festival',
+			'image' => 'events-2027/ubud-village-jazz-festival',
+			'start' => '2027-08-06',
+			'end' => '2027-08-07',
+			'dates' => '6 – 7 August 2027 · Ubud',
+			'place' => 'Ubud, Bali',
+			'more' => 'https://ubudvillagejazzfestival.com/',
+		),
+		array(
+			'title' => 'Ubud Writers & Readers Festival',
+			'image' => 'events-2027/ubud-writers-readers-festival',
+			'start' => '2027-10-20',
+			'end' => '2027-10-24',
+			'dates' => '20 – 24 October 2027 · Ubud',
+			'place' => 'Ubud, Bali',
+			'more' => 'https://ubudwritersfestival.com/',
+		),
+	),
+	'events_retired' => array( 'Bali Vegan Festival', 'Sacred Moon & Selonding' ), // Posters of the 2025-2026 calendar.
+
 	'contact' => array(
 		'reserve_url'  => 'https://reserveonline.id/s/6920267',
 		'reserve_url_menu' => 'https://reserveonline.id/s/6A02F6B',
