@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BAGUS_VERSION', '1.20.11' );
+define( 'BAGUS_VERSION', '1.20.12' );
 define( 'BAGUS_DIR', get_template_directory() );
 define( 'BAGUS_URI', get_template_directory_uri() );
 
@@ -26,6 +26,7 @@ require BAGUS_DIR . '/inc/forms.php';
 require BAGUS_DIR . '/inc/lists.php';
 require BAGUS_DIR . '/inc/privacy.php';
 require BAGUS_DIR . '/inc/page-options.php';
+require BAGUS_DIR . '/inc/page-content.php';
 require BAGUS_DIR . '/inc/portable.php';
 require BAGUS_DIR . '/inc/events.php';
 require BAGUS_DIR . '/inc/reviews.php';
