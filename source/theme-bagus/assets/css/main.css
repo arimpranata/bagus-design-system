@@ -468,8 +468,6 @@ address { font-style: normal; }
 @media (hover: hover) { .villa-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); } }
 .villa-card__media { position: relative; }
 .villa-card__media .media-slide { aspect-ratio: 16 / 10; }
-.villa-card__count { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 99px; background: rgb(0 0 0 / .45); color: #fff; font-size: .72rem; pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.villa-card__count .icon { width: 13px; height: 13px; }
 /* phones: the card photo opens the lightbox; the card rail does the swiping */
 @media (max-width: 1023px) {
 	.villa-card .carousel__track { overflow-x: hidden; touch-action: pan-y; }
@@ -894,10 +892,6 @@ body:has(.site-header[data-hidden]) .chip-rail { top: 0; }
 	.carousel--villas { --per: 3.25; }
 	.carousel--villas:not(.at-end) > .carousel__track { mask-image: linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); }
 }
-.carousel__progress { position: relative; height: 3px; max-width: 280px; margin: 20px auto 0; border-radius: 3px; background: color-mix(in oklab, var(--c-primary) 18%, transparent); overflow: hidden; }
-.carousel__progress span { position: absolute; top: 0; bottom: 0; left: calc(var(--progress, 0) * (100% - var(--progress-size, .3) * 100%)); width: calc(var(--progress-size, .3) * 100%); border-radius: 3px; background: var(--c-primary); transition: left .15s linear; }
-.carousel:has(> .carousel__progress) > .carousel__markers { display: none; }
-.carousel.is-static > .carousel__progress { display: none; }
 
 /* Experiences packages: refined card grid */
 .carousel--packages { margin-inline: calc(var(--gutter) * -1); --per: 1.15; }
@@ -1744,7 +1738,6 @@ html:has(.site-main > .page-hero:not(.page-hero--image):first-child, .site-main 
 .villa-card__media { overflow: hidden; isolation: isolate; }
 .villa-card__media::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .28));
 	-webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); -webkit-mask: linear-gradient(to top, #000 10%, transparent); mask: linear-gradient(to top, #000 10%, transparent); }
-.villa-card__count { z-index: 2; background: rgb(20 20 18 / .35); border: 1px solid rgb(255 255 255 / .3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; }
 .villa-card .carousel__btn { z-index: 2; background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .45); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
 /* 3. Photo + text rows: text vertically centred beside the photo (event posters stay top-aligned) */
@@ -1846,7 +1839,6 @@ body:has(.site-main) { isolation: isolate; }
 .villa-card__name { color: var(--c-primary-text, var(--c-primary)); min-height: 0; margin-bottom: 18px; font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem); }
 .villa-card__name a { color: inherit; }
 .villa-card__name::after { content: ""; display: block; width: 56px; height: 1px; background: var(--c-accent); margin-top: 14px; }
-.villa-card__count { z-index: 3; }
 
 /* ---- Round 34: "Morphing Pill" dots on every photo slider, centred ---- */
 .mpill { --mpill-dot: 7px; --mpill-w: 22px; position: relative; display: flex; width: max-content; align-items: center; gap: 0; padding: 5px 8px; border-radius: 999px;
@@ -2091,7 +2083,7 @@ body:has(.site-main) { isolation: isolate; }
 @media (min-width: 1024px) {
 	.carousel--villas.carousel--few { --per: 3; }
 	.carousel--villas.carousel--few > .carousel__track { justify-content: center; overflow: visible; mask-image: none; -webkit-mask-image: none; }
-	.carousel--villas.carousel--few > .carousel__controls, .carousel--villas.carousel--few > .carousel__progress, .carousel--villas.carousel--few > .carousel__markers, .villas--few .swipe-hint { display: none; }
+	.carousel--villas.carousel--few > .carousel__controls, .carousel--villas.carousel--few > .carousel__markers, .villas--few .swipe-hint { display: none; }
 }
 .wp-block-group.is-style-intro .intro__tagline { font-family: var(--f-head); font-size: clamp(.95rem, 1.4vw, 1.1rem); letter-spacing: .14em; text-transform: uppercase; color: var(--c-secondary); text-align: center; margin: -4px 0 1.2em; }
 /* 1.20.2 — letter-by-letter titles finish in about 1.4 s (was up to 3 s, looked cut off mid-way) */
@@ -2165,3 +2157,9 @@ body:has(.site-main) { isolation: isolate; }
 @keyframes img-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes img-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .img-wait::before { content: none; } .img-wait::after, .kenburns.is-buffering::after { animation-duration: 2.4s; } .img-in img { animation: none; } }
+
+/* ===== 1.21.2: dots under the villa list instead of the progress line ===== */
+.carousel--villas > .carousel__markers.mpill { margin-top: 20px; }
+/* Several cards in view: the dots are scroll stops, so "2 / 3" would read as a number of cards. */
+.carousel.has-peers > .carousel__markers.mpill { padding-inline: 10px; }
+.carousel.has-peers > .carousel__markers .mpill__count { display: none; }
