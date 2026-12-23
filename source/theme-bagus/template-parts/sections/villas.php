@@ -35,7 +35,6 @@ $d = $args['data'];
 					/* translators: %s: villa name */
 					bagus_carousel( sprintf( __( '%s photos', 'bagus' ), $v['name'] ), $photos, array( 'variant' => 'media', 'lightbox' => true ) );
 					?>
-					<span class="villa-card__count" aria-hidden="true"><?php echo bagus_icon( 'expand' ); // phpcs:ignore ?><?php echo count( $v['images'] ); ?></span>
 				</div>
 				<?php endif; ?>
 				<?php
@@ -90,7 +89,7 @@ $d = $args['data'];
 			<?php
 			$slides[] = ob_get_clean();
 		}
-		bagus_carousel( $d['title'], $slides, array( 'variant' => 'villas', 'progress' => true, 'class' => count( $slides ) <= 3 ? 'carousel--few' : '' ) );
+		bagus_carousel( $d['title'], $slides, array( 'variant' => 'villas', 'class' => count( $slides ) <= 3 ? 'carousel--few' : '' ) );
 		?>
 	</div>
 </section>

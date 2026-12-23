@@ -407,7 +407,7 @@ function bagus_events_list( $show_past = false ) {
  */
 function bagus_events_preset( $show_past = false ) {
 	$today = wp_date( 'Y-m-d' );
-	return array_values( array_filter( (array) bagus_data( 'events' ), fn( $e ) => $show_past || ( $e['end'] ?? $e['start'] ) >= $today ) );
+	return array_values( array_filter( (array) bagus_data( 'events' ), fn( $e ) => $show_past || '' === ( $e['end'] ?? $e['start'] ) || ( $e['end'] ?? $e['start'] ) >= $today ) );
 }
 
 /** Name used to match a preset event with a WordPress entry. */
@@ -423,7 +423,7 @@ function bagus_events_all( $show_past = false ) {
 		return $posts;
 	}
 	// Undated entries from the previous calendar are replaced by the preset's.
-	$old   = array_map( 'bagus_events_key', array_merge( array_column( (array) bagus_data( 'events' ), 'title' ), (array) bagus_data( 'events_retired' ) ) );
+	$old   = array_map( 'bagus_events_key', array_column( (array) bagus_data( 'events' ), 'title' ) );
 	$posts = array_filter( $posts, fn( $p ) => get_post_meta( $p->ID, '_bagus_start', true ) || ! in_array( bagus_events_key( get_the_title( $p ) ), $old, true ) );
 	$names = array_map( fn( $p ) => bagus_events_key( get_the_title( $p ) ), $posts );
 	$all   = array_merge( array_filter( $preset, fn( $e ) => ! in_array( bagus_events_key( $e['title'] ), $names, true ) ), $posts );
@@ -435,10 +435,14 @@ function bagus_events_all( $show_past = false ) {
 /** One preset event: light poster, dates as text, buttons. */
 function bagus_events_preset_html( $e, $reserve ) {
 	$base = get_template_directory_uri() . '/assets/img/' . $e['image'];
+	// A full URL is a poster from the site's own media library (its smaller copies are used).
+	$img  = preg_match( '#^https?://#', $e['image'] )
+		? bagus_img( $e['image'], $e['title'], array( 'sizes' => '(min-width: 782px) 50vw, 100vw' ), 'large' )
+		: '<img src="' . esc_url( $base . '-1600.webp' ) . '" srcset="' . esc_attr( esc_url( $base . '-900.webp' ) . ' 900w, ' . esc_url( $base . '-1600.webp' ) . ' 1600w' ) . '" sizes="(min-width: 782px) 50vw, 100vw" width="1600" height="611" loading="lazy" decoding="async" alt="' . esc_attr( $e['title'] ) . '">';
 	$btn  = fn( $url, $style, $label ) => $url ? '<a class="btn btn--' . $style . ' btn--sm"' . bagus_link_attrs( $url ) . ' aria-label="' . esc_attr( $label . ': ' . $e['title'] ) . '"><span>' . esc_html( $label ) . '</span></a>' : '';
 	return '<figure class="wp-block-image has-event-actions">'
-		. '<img src="' . esc_url( $base . '-1600.webp' ) . '" srcset="' . esc_attr( esc_url( $base . '-900.webp' ) . ' 900w, ' . esc_url( $base . '-1600.webp' ) . ' 1600w' ) . '" sizes="(min-width: 782px) 50vw, 100vw" width="1600" height="611" loading="lazy" decoding="async" alt="' . esc_attr( $e['title'] ) . '">'
-		. '<figcaption class="wp-element-caption bagus-event__dates">' . esc_html( $e['dates'] ) . '</figcaption>'
+		. $img
+		. ( empty( $e['dates'] ) ? '' : '<figcaption class="wp-element-caption bagus-event__dates">' . esc_html( $e['dates'] ) . '</figcaption>' )
 		. '<div class="event-actions">' . $btn( $e['more'] ?? '', 'outline', __( 'Read more', 'bagus' ) ) . $btn( $e['book'] ?? $reserve, 'primary', __( 'Book now', 'bagus' ) ) . '</div></figure>';
 }
 

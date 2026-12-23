@@ -288,7 +288,7 @@ function bagus_heading( $kicker, $title, $tag = 'h2', $id = '', $align = 'start'
  * @param array    $opts     variant (cards|media|full), autoplay (ms), class.
  */
 function bagus_carousel( $label, $slides, $opts = array() ) {
-	$opts  = array_merge( array( 'variant' => 'cards', 'autoplay' => 0, 'class' => '', 'lightbox' => false, 'progress' => false ), $opts );
+	$opts  = array_merge( array( 'variant' => 'cards', 'autoplay' => 0, 'class' => '', 'lightbox' => false ), $opts );
 	$total = count( $slides );
 	if ( ! $total ) {
 		return;
@@ -316,9 +316,6 @@ function bagus_carousel( $label, $slides, $opts = array() ) {
 		echo '<div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="' . esc_attr( $pos ) . '" data-marker-name="' . esc_attr( $marker ) . '">' . $html . '</div>'; // phpcs:ignore
 	}
 	echo '</div>';
-	if ( $total > 1 && $opts['progress'] ) {
-		echo '<div class="carousel__progress" aria-hidden="true"><span></span></div>';
-	}
 	if ( $total > 1 ) {
 		echo '<p class="sr-only" role="status" aria-live="polite"></p>';
 		echo '<nav class="carousel__markers" aria-label="' . esc_attr__( 'Choose a slide', 'bagus' ) . '"></nav>';

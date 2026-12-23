@@ -71,9 +71,29 @@ export function initCarousel(root) {
 		return Math.max(0, Math.min(maxScroll(), left));
 	}
 
+	/** Last slide with its own scroll position: with several cards in view, the ones after it share the end. */
+	function lastStop() {
+		const max = maxScroll() - 2;
+		const i = slides.findIndex((_, k) => targetFor(k) >= max);
+		return i < 0 ? slides.length - 1 : i;
+	}
+
+	/** One dot per scroll stop, so every dot moves the list. */
+	function syncStops() {
+		if (!markerNav || maxScroll() < 4) return;
+		const last = lastStop();
+		const count = markerNav.querySelector('.mpill__count');
+		markers.forEach((m, k) => {
+			if (k > last) m.remove();
+			else if (!m.isConnected) markerNav.insertBefore(m, count);
+		});
+		root.classList.toggle('has-peers', last < slides.length - 1);
+		if (current > last) setMarker(last);
+	}
+
 	function nearest() {
 		const x = track.scrollLeft;
-		if (x >= maxScroll() - 2) return slides.length - 1;
+		if (x >= maxScroll() - 2) return lastStop();
 		let best = 0;
 		let dist = Infinity;
 		slides.forEach((_, i) => {
@@ -94,7 +114,7 @@ export function initCarousel(root) {
 	}
 
 	function go(i) {
-		i = Math.max(0, Math.min(slides.length - 1, i));
+		i = Math.max(0, Math.min(lastStop(), i));
 		pending = i;
 		setMarker(i);
 		track.scrollTo({ left: targetFor(i), behavior: behavior() });
@@ -135,17 +155,6 @@ export function initCarousel(root) {
 		go((pending ?? nearest()) + 1);
 	});
 
-	const progress = root.querySelector(':scope > .carousel__progress');
-	const setProgress = () => {
-		if (!progress) return;
-		const max = maxScroll();
-		const view = track.clientWidth / track.scrollWidth;
-		root.style.setProperty('--progress-size', view.toFixed(3));
-		root.style.setProperty('--progress', max > 0 ? (track.scrollLeft / max).toFixed(3) : '0');
-	};
-	track.addEventListener('scroll', () => requestAnimationFrame(setProgress), { passive: true });
-	setProgress();
-
 	let raf = 0;
 	track.addEventListener(
 		'scroll',
@@ -178,7 +187,7 @@ export function initCarousel(root) {
 	const ro = new ResizeObserver(() => {
 		root.classList.toggle('is-static', maxScroll() < 4);
 		updateButtons();
-		setProgress();
+		syncStops();
 	});
 	ro.observe(track);
 
@@ -195,7 +204,7 @@ export function initCarousel(root) {
 	function tick() {
 		if (stopped || !visible || hovered || document.hidden) return;
 		const i = nearest();
-		go(i >= slides.length - 1 ? 0 : i + 1);
+		go(i >= lastStop() ? 0 : i + 1);
 	}
 	function startAutoplay() {
 		if (stopped || timer) return;

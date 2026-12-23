@@ -120,8 +120,22 @@ return array(
 			'place' => 'Ubud, Bali',
 			'more' => 'https://ubudwritersfestival.com/',
 		),
+		// Kept from the previous calendar: no 2027 dates, always shown.
+		array(
+			'title' => 'Sacred Moon & Selonding',
+			'image' => $u . '2026/09/calendar-event-promotion-gianyar-bj-2025-2026-selonding-event-1-2.jpg',
+			'start' => '',
+			'more' => 'https://bagusjati.com/sacred-fullmoon-selonding/',
+			'runs' => array(),
+		),
+		array(
+			'title' => 'Bali Vegan Festival',
+			'image' => $u . '2026/09/bj3.jpg',
+			'start' => '',
+			'more' => 'https://bali.com/events-bali/',
+			'runs' => array(),
+		),
 	),
-	'events_retired' => array( 'Bali Vegan Festival', 'Sacred Moon & Selonding' ), // Posters of the 2025-2026 calendar.
 
 	'contact' => array(
 		'reserve_url'  => 'https://reserveonline.id/s/6920267',
