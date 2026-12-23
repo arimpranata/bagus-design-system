@@ -399,6 +399,49 @@ function bagus_events_list( $show_past = false ) {
 	return array_values( $posts );
 }
 
+/**
+ * Calendar delivered with the site preset (`events`), minus what is over.
+ *
+ * An entry made in WordPress with the same name and an upcoming date wins, so
+ * a calendar from the preset stays editable from the dashboard.
+ */
+function bagus_events_preset( $show_past = false ) {
+	$today = wp_date( 'Y-m-d' );
+	return array_values( array_filter( (array) bagus_data( 'events' ), fn( $e ) => $show_past || ( $e['end'] ?? $e['start'] ) >= $today ) );
+}
+
+/** Name used to match a preset event with a WordPress entry. */
+function bagus_events_key( $title ) {
+	return trim( preg_replace( '/[^a-z0-9]+/', ' ', strtolower( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ) ) ) );
+}
+
+/** Preset calendar and WordPress entries together, by start date (undated last). */
+function bagus_events_all( $show_past = false ) {
+	$posts  = bagus_events_list( $show_past );
+	$preset = bagus_events_preset( $show_past );
+	if ( ! bagus_data( 'events' ) ) {
+		return $posts;
+	}
+	// Undated entries from the previous calendar are replaced by the preset's.
+	$old   = array_map( 'bagus_events_key', array_merge( array_column( (array) bagus_data( 'events' ), 'title' ), (array) bagus_data( 'events_retired' ) ) );
+	$posts = array_filter( $posts, fn( $p ) => get_post_meta( $p->ID, '_bagus_start', true ) || ! in_array( bagus_events_key( get_the_title( $p ) ), $old, true ) );
+	$names = array_map( fn( $p ) => bagus_events_key( get_the_title( $p ) ), $posts );
+	$all   = array_merge( array_filter( $preset, fn( $e ) => ! in_array( bagus_events_key( $e['title'] ), $names, true ) ), $posts );
+	$start = fn( $e ) => (string) ( is_array( $e ) ? $e['start'] : get_post_meta( $e->ID, '_bagus_start', true ) );
+	usort( $all, fn( $a, $b ) => strcmp( $start( $a ) ? $start( $a ) : '9999', $start( $b ) ? $start( $b ) : '9999' ) );
+	return $all;
+}
+
+/** One preset event: light poster, dates as text, buttons. */
+function bagus_events_preset_html( $e, $reserve ) {
+	$base = get_template_directory_uri() . '/assets/img/' . $e['image'];
+	$btn  = fn( $url, $style, $label ) => $url ? '<a class="btn btn--' . $style . ' btn--sm"' . bagus_link_attrs( $url ) . ' aria-label="' . esc_attr( $label . ': ' . $e['title'] ) . '"><span>' . esc_html( $label ) . '</span></a>' : '';
+	return '<figure class="wp-block-image has-event-actions">'
+		. '<img src="' . esc_url( $base . '-1600.webp' ) . '" srcset="' . esc_attr( esc_url( $base . '-900.webp' ) . ' 900w, ' . esc_url( $base . '-1600.webp' ) . ' 1600w' ) . '" sizes="(min-width: 782px) 50vw, 100vw" width="1600" height="611" loading="lazy" decoding="async" alt="' . esc_attr( $e['title'] ) . '">'
+		. '<figcaption class="wp-element-caption bagus-event__dates">' . esc_html( $e['dates'] ) . '</figcaption>'
+		. '<div class="event-actions">' . $btn( $e['more'] ?? '', 'outline', __( 'Read more', 'bagus' ) ) . $btn( $e['book'] ?? $reserve, 'primary', __( 'Book now', 'bagus' ) ) . '</div></figure>';
+}
+
 /** Poster grid with Read more + Book now under each poster. */
 function bagus_events_html( $posts ) {
 	if ( ! $posts ) {
@@ -409,6 +452,23 @@ function bagus_events_html( $posts ) {
 	$out     = '<figure class="wp-block-gallery has-nested-images is-style-grid-2 bagus-events">';
 	$schema  = array();
 	foreach ( $posts as $p ) {
+		if ( is_array( $p ) ) {
+			$out .= bagus_events_preset_html( $p, $reserve );
+			foreach ( $p['runs'] ?? array( array( $p['start'], $p['end'] ?? $p['start'] ) ) as $run ) {
+				$schema[] = array_filter(
+					array(
+						'@type'     => 'Event',
+						'name'      => $run[2] ?? $p['title'],
+						'startDate' => $run[0],
+						'endDate'   => $run[1],
+						'image'     => get_template_directory_uri() . '/assets/img/' . $p['image'] . '-1600.webp',
+						'url'       => $p['more'] ?? '',
+						'location'  => array( '@type' => 'Place', 'name' => $p['place'] ?? 'Bali, Indonesia', 'address' => $p['place'] ?? 'Bali, Indonesia' ),
+					)
+				);
+			}
+			continue;
+		}
 		$title = get_the_title( $p );
 		$thumb = get_post_thumbnail_id( $p );
 		$src   = $thumb ? $thumb : (string) get_post_meta( $p->ID, '_bagus_image', true );
@@ -458,7 +518,7 @@ add_shortcode(
 	'bagus_events',
 	function ( $atts ) {
 		$atts  = shortcode_atts( array( 'show_past' => '0', 'limit' => 0 ), $atts, 'bagus_events' );
-		$posts = bagus_events_list( '1' === (string) $atts['show_past'] );
+		$posts = bagus_events_all( '1' === (string) $atts['show_past'] );
 		if ( (int) $atts['limit'] > 0 ) {
 			$posts = array_slice( $posts, 0, (int) $atts['limit'] );
 		}
@@ -485,7 +545,7 @@ add_filter(
 			}
 			$at = $m[0][1];
 		}
-		if ( ! get_posts( array( 'post_type' => 'bagus_event', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids' ) ) ) {
+		if ( ! bagus_events_preset() && ! get_posts( array( 'post_type' => 'bagus_event', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids' ) ) ) {
 			return $html; // Collection not filled yet: keep the page as it is.
 		}
 		$head  = substr( $html, 0, $at );
@@ -504,7 +564,7 @@ add_filter(
 					return $g[0];
 				}
 				$done = true;
-				return bagus_events_html( bagus_events_list() );
+				return bagus_events_html( bagus_events_all() );
 			},
 			$tail,
 			1
