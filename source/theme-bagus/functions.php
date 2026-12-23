@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BAGUS_VERSION', '1.22.0' );
+define( 'BAGUS_VERSION', '1.22.1' );
 define( 'BAGUS_DIR', get_template_directory() );
 define( 'BAGUS_URI', get_template_directory_uri() );
 
