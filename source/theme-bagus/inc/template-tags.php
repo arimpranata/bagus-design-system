@@ -309,10 +309,6 @@ function bagus_carousel( $label, $slides, $opts = array() ) {
 	}
 	echo '<div class="carousel__track" tabindex="0" role="group" aria-label="' . esc_attr__( 'Slides', 'bagus' ) . '">';
 	foreach ( $slides as $i => $html ) {
-		if ( $i && 'media' === $opts['variant'] ) {
-			// Browsers fetch lazy pictures far outside the track; these wait for assets/js/lib/carousel.js.
-			$html = str_replace( array( '<img src="', ' srcset="' ), array( '<img data-src="', ' data-srcset="' ), $html );
-		}
 		/* translators: 1: slide number, 2: total slides */
 		$pos = sprintf( __( '%1$d of %2$d', 'bagus' ), $i + 1, $total );
 		/* translators: %d: slide number */
