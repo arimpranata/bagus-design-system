@@ -7,6 +7,36 @@
 		return isNaN(d) ? v : d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 	}
 
+	/* Spam check: a signed one-time token, fetched at the first touch of the form (server: inc/guard.php). */
+	function guard(form) {
+		var token = null, at = 0;
+		function get() {
+			token = fetch(form.dataset.ajax, { method: 'POST', body: new URLSearchParams({ action: 'bagus_guard' }), credentials: 'same-origin' })
+				.then(function (r) { return r.json(); })
+				.then(function (d) { at = Date.now(); return d.t || ''; })
+				.catch(function () { token = null; return ''; });
+			at = Date.now();
+			return token;
+		}
+		var start = function () { if (!token) get(); };
+		form.addEventListener('focusin', start);
+		form.addEventListener('pointerdown', start, { passive: true });
+		return {
+			reset: function () { token = null; },
+			/* Resolves once the token is in the form and old enough (2 seconds). */
+			ready: function () {
+				if (!token || Date.now() - at > 6e6) get();
+				return token.then(function (t) {
+					var input = form.querySelector('input[name="bagus_gt"]');
+					if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = 'bagus_gt'; form.appendChild(input); }
+					input.value = t;
+					var wait = t ? at + 2200 - Date.now() : 0;
+					return new Promise(function (ok) { setTimeout(ok, Math.max(0, wait)); });
+				});
+			}
+		};
+	}
+
 	function init(root) {
 		var form = root.querySelector('.bf-form');
 		if (!form || root.dataset.bfReady) return;
@@ -17,6 +47,7 @@
 		var chips = progress ? [].slice.call(progress.children) : [];
 		var multi = steps.length > 2;
 		var cur = 0, seen = 0;
+		var check = window.fetch && form.dataset.ajax ? guard(form) : null;
 
 		if (multi) {
 			progress.hidden = false;
@@ -203,8 +234,17 @@
 			msg.textContent = '';
 			form.classList.add('is-busy');
 			btn.disabled = true;
-			fetch(form.dataset.ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
-				.then(function (r) { return r.json(); })
+			var send = function () {
+				return check.ready()
+					.then(function () { return fetch(form.dataset.ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' }); })
+					.then(function (r) { return r.json(); });
+			};
+			send()
+				.then(function (res) { /* token too old or already used: once more with a new one */
+					if (!res.retry) return res;
+					check.reset();
+					return send();
+				})
 				.then(function (res) {
 					if (!res.ok) throw new Error(res.message || 'Error');
 					var done = root.querySelector('.bf-done');

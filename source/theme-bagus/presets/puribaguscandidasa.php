@@ -20,7 +20,11 @@ return array(
 	'brand' => array(
 		'name' => 'Puri Bagus Candidasa',
 		'tagline' => 'A Heaven Of Peace & Graceful Service',
-		'logo' => 'https://www.puribaguscandidasa.com/storage/2017/11/logo-puri-bagus-candidasa-02.png',
+		// The three Puri Bagus logos share one drawing: same temple, letters and size.
+		'logo' => get_template_directory_uri() . '/assets/img/logo-puri-bagus-candidasa.png',
+		'logo_size' => array( 1080, 264 ),
+		'logo_uniform' => true,
+		'logo_replaces' => 'logo-puri-bagus-candidasa-02', // Old upload, also when it is still set under Site Identity.
 		'logo_alt' => 'Puri Bagus Candidasa logo white text',
 		'credit' => 'Website by Bagus Discovery maintain by Lightandpulse',
 	),

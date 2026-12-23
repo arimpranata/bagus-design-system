@@ -229,6 +229,18 @@ function bagus_button( $label, $url, $style = 'primary', $icon = '', $extra = ar
 	return '<a class="' . esc_attr( $class ) . '"' . bagus_link_attrs( $url ) . $attrs . ' data-magnetic>' . $inner . '</a>';
 }
 
+/** Site Identity logo, or 0 when an outdated one (preset `logo_replaces`) gives way to the preset's. Any other upload wins. */
+function bagus_logo_id() {
+	$id  = (int) get_theme_mod( 'custom_logo' );
+	$old = bagus_data( 'brand' )['logo_replaces'] ?? '';
+	return $id && $old && 0 === strpos( wp_basename( (string) get_attached_file( $id ) ), $old ) ? 0 : $id;
+}
+
+/** Is the shared Puri Bagus logo in use? It has the same size on every site, so the size settings don't apply. */
+function bagus_logo_is_uniform() {
+	return ! empty( bagus_data( 'brand' )['logo_uniform'] ) && ! bagus_logo_id();
+}
+
 /**
  * Site logo (Customizer logo → preset logo → text).
  *
@@ -238,16 +250,12 @@ function bagus_logo( $context = 'header' ) {
 	$brand = bagus_data( 'brand' );
 	$name  = $brand['name'] ? $brand['name'] : get_bloginfo( 'name' );
 	echo '<a class="brand brand--' . esc_attr( $context ) . '" href="' . esc_url( home_url( '/' ) ) . '" rel="home" aria-label="' . esc_attr( $name ) . '">';
-	$logo_id = get_theme_mod( 'custom_logo' );
-	// An outdated logo still set under Site Identity gives way to the preset's new one; any other upload wins.
-	if ( $logo_id && ! empty( $brand['logo_replaces'] ) && 0 === strpos( wp_basename( (string) get_attached_file( (int) $logo_id ) ), $brand['logo_replaces'] ) ) {
-		$logo_id = 0;
-	}
-	$white = ! empty( $brand['logo_white_text'] ) ? bagus_white_text_logo( $logo_id ? (int) $logo_id : bagus_attachment_id_from_url( $brand['logo'] ?? '' ) ) : null;
+	$logo_id = bagus_logo_id();
+	$white   = ! empty( $brand['logo_white_text'] ) ? bagus_white_text_logo( $logo_id ? $logo_id : bagus_attachment_id_from_url( $brand['logo'] ?? '' ) ) : null;
 	if ( $white ) {
 		printf( '<img src="%1$s" alt="%2$s" class="brand__img" decoding="async" width="%3$d" height="%4$d">', esc_url( $white[0] ), esc_attr( $brand['logo_alt'] ?? $name ), (int) $white[1], (int) $white[2] );
 	} elseif ( $logo_id ) {
-		echo bagus_img( (int) $logo_id, $brand['logo_alt'] ?? $name, array( 'loading' => 'eager', 'sizes' => max( 160, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) ) . 'px', 'class' => 'brand__img' ), 'medium' ); // phpcs:ignore
+		echo bagus_img( $logo_id, $brand['logo_alt'] ?? $name, array( 'loading' => 'eager', 'sizes' => max( 160, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) ) . 'px', 'class' => 'brand__img' ), 'medium' ); // phpcs:ignore
 	} elseif ( ! empty( $brand['logo'] ) ) {
 		list( $w, $h ) = $brand['logo_size'] ?? array( 254, 150 );
 		echo bagus_img( $brand['logo'], $brand['logo_alt'] ?? $name, array( 'loading' => 'eager', 'sizes' => max( 160, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) ) . 'px', 'class' => 'brand__img', 'width' => $w, 'height' => $h ), 'medium' ); // phpcs:ignore

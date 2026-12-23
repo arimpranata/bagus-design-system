@@ -7,6 +7,7 @@ import { initCarousels } from './lib/carousel.js';
 import { initDrawer, initSheets } from './lib/overlays.js';
 import { initLightbox } from './lib/lightbox.js';
 import { initImageLoaders } from './lib/loader.js';
+import { initCommentGuard } from './lib/guard.js';
 import {
 	initScrollState,
 	initMenus,
@@ -77,6 +78,7 @@ const run = (fn) => {
 	initReadMore,
 	initBookingForms,
 	initLeadForms,
+	initCommentGuard,
 	initMagnetic,
 	initWelcome,
 	initHeroVideo,

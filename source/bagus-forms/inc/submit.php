@@ -29,10 +29,10 @@ function bagus_forms_pick( $fields, $values, $type, $re = '' ) {
 }
 
 /**
- * Handle a request. Returns [ok, message, ref].
+ * Handle a request. Returns [ok, message, ref, retry]; retry = a new token is needed.
  *
- * Visitors are protected by a honeypot, a minimum fill time and a per-IP limit
- * (nonces would break behind page caches).
+ * Visitors are protected by inc/guard.php (one-time token, limits, content check)
+ * and a honeypot; nonces would break behind page caches.
  *
  * @return array
  */
@@ -45,24 +45,26 @@ function bagus_forms_handle() {
 	if ( ! empty( $_POST['bf_website'] ) ) {
 		return array( true, '', '' ); // Honeypot: pretend success.
 	}
-	$started = isset( $_POST['bf_t'] ) ? (int) $_POST['bf_t'] : 0;
-	if ( $started && time() - $started < 3 ) {
-		return array( false, __( 'Please take a moment to check your details, then send again.', 'bagus-forms' ), '' );
-	}
-	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-	$key = 'bagus_bf_' . md5( wp_salt() . $ip ); // Hashed IP, kept 1 hour only.
-	if ( (int) get_transient( $key ) >= 6 ) {
-		return array( false, __( 'Too many requests, please try again later or e-mail us.', 'bagus-forms' ), '' );
+	$stop = bagus_guard_gate();
+	if ( $stop ) {
+		return array( false, $stop, '', true );
 	}
 
 	$in     = isset( $_POST['bf'] ) && is_array( $_POST['bf'] ) ? wp_unslash( $_POST['bf'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$values = array();
 	$errors = array();
+	$free   = array(); // Free text as sent, for the spam check.
 	foreach ( $form['fields'] as $f ) {
 		if ( 'heading' === $f['type'] ) {
 			continue;
 		}
 		$raw = $in[ $f['id'] ] ?? '';
+		if ( is_array( $raw ) && 'checkbox' !== $f['type'] ) {
+			$raw = '';
+		}
+		if ( in_array( $f['type'], array( 'text', 'textarea' ), true ) ) {
+			$free[] = mb_substr( (string) $raw, 0, 3000 );
+		}
 		switch ( $f['type'] ) {
 			case 'email':
 				$v = sanitize_email( (string) $raw );
@@ -130,15 +132,21 @@ function bagus_forms_handle() {
 	$name  = bagus_forms_pick( $form['fields'], $values, '', '/person in charge|leader|^(full )?name$|contact person|^nama/' );
 	$name  = $name ? $name : bagus_forms_pick( $form['fields'], $values, '', '/bride|groom/' );
 	$name  = $name ? $name : bagus_forms_pick( $form['fields'], $values, '', '/company|group|name/' );
-	if ( ! $email ) {
+	if ( ! $email || ! bagus_guard_mail_domain_ok( $email ) ) {
 		return array( false, __( 'Please enter a valid e-mail address.', 'bagus-forms' ), '' );
 	}
-	// Rooms: take them from the availability (error if not enough left).
-	$taken = bagus_forms_stock_take( $form['fields'], $values );
+	// At most 6 requests an hour from one connection.
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	if ( bagus_guard_over( 'l', $ip, 6, HOUR_IN_SECONDS ) ) {
+		return array( false, __( 'Too many requests, please try again later or e-mail us.', 'bagus-forms' ), '' );
+	}
+	$spam = bagus_guard_spam_reason( $email, $name, $free );
+	// Rooms: take them from the availability (error if not enough left). Spam takes none.
+	$taken = $spam ? array() : bagus_forms_stock_take( $form['fields'], $values );
 	if ( is_wp_error( $taken ) ) {
 		return array( false, $taken->get_error_message(), '' );
 	}
-	set_transient( $key, (int) get_transient( $key ) + 1, HOUR_IN_SECONDS );
+	bagus_guard_spend();
 
 	$purposes = array( 'request' );
 	if ( $health ) {
@@ -195,9 +203,13 @@ function bagus_forms_handle() {
 	update_post_meta( $entry, '_bf_email', strtolower( $email ) );
 	update_post_meta( $entry, '_bf_name', $name );
 	update_post_meta( $entry, '_bf_page', $page );
-	update_post_meta( $entry, '_bf_status', 'new' );
+	update_post_meta( $entry, '_bf_status', $spam ? 'spam' : 'new' );
 	update_post_meta( $entry, '_bf_consent', $consent );
 
+	if ( $spam ) { // Kept under Requests → Spam; no e-mail to anyone.
+		update_post_meta( $entry, '_bf_note', 'Spam check: ' . $spam );
+		return array( true, $form['success'], $ref );
+	}
 	bagus_forms_mail( $entry, $form, $ref, $values, $labels, $email, $name, $page );
 
 	return array( true, $form['success'], $ref );
@@ -237,13 +249,15 @@ function bagus_forms_mail( $entry, $form, $ref, $values, $labels, $email, $name,
 	);
 	// The sender always gets a copy with the request number (can be switched off in Settings).
 	$guest = array( 'ok' => false, 'via' => 'off', 'error' => '' );
-	if ( bagus_forms_option( 'reply' ) ) {
+	if ( bagus_forms_option( 'reply' ) && bagus_guard_may_answer( $email ) ) {
+		$copy  = bagus_forms_text( $values, $labels );
+		$copy  = bagus_guard_links( $copy ) ? '' : $copy; // Links are never mailed on to an unchecked address.
 		$ctrl  = bagus_forms_controller();
 		$guest = bagus_forms_send(
 			$email,
 			sprintf( '%1$s — we received your %2$s request (%3$s)', $site, strtolower( $form['title'] ), $ref ),
 			sprintf( "Dear %s,\n\nThank you for your %s request. Our team will reply within 24 hours with availability and an offer.\n\nYour request number: %s\n\n", $name ? $name : 'guest', strtolower( $form['title'] ), $ref )
-				. bagus_forms_text( $values, $labels )
+				. $copy
 				. sprintf( "\nTo correct or delete your details, reply to this e-mail or write to %s.\n\nWarm regards,\n%s\n", $ctrl['email'], $site ),
 			$ctrl['email'],
 			$site
@@ -265,8 +279,8 @@ add_action( 'admin_post_nopriv_bagus_form', 'bagus_forms_post' );
 
 /** fetch() submit. */
 function bagus_forms_ajax() {
-	list( $ok, $msg, $ref ) = bagus_forms_handle();
-	wp_send_json( array( 'ok' => $ok, 'message' => $msg, 'ref' => $ref ), $ok ? 200 : 400 );
+	list( $ok, $msg, $ref, $retry ) = array_pad( bagus_forms_handle(), 4, false );
+	wp_send_json( array( 'ok' => $ok, 'message' => $msg, 'ref' => $ref, 'retry' => $retry ), $ok ? 200 : 400 );
 }
 add_action( 'wp_ajax_bagus_form', 'bagus_forms_ajax' );
 add_action( 'wp_ajax_nopriv_bagus_form', 'bagus_forms_ajax' );

@@ -179,6 +179,9 @@ function bagus_readable_on_light( $colors ) {
 
 /** Logo size from the Customizer (Site Identity). Empty when nothing is set. */
 function bagus_logo_css() {
+	if ( bagus_logo_is_uniform() ) {
+		return '';
+	}
 	$h  = min( 140, absint( get_theme_mod( 'bagus_logo_h', 0 ) ) );
 	$hm = min( 100, absint( get_theme_mod( 'bagus_logo_h_m', 0 ) ) );
 	$w  = min( 420, absint( get_theme_mod( 'bagus_logo_w', 0 ) ) );

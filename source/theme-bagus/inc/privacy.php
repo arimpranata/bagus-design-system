@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Version of the notice text; stored with every consent. Bump when the text changes. */
-const BAGUS_PDP_NOTICE_VERSION = '2026-11-29b';
+const BAGUS_PDP_NOTICE_VERSION = '2026-12-23';
 
 /** Controller (Pengendali Data Pribadi) details. */
 function bagus_pdp_controller() {
@@ -98,7 +98,7 @@ function bagus_pdp_notice_lang( $ctx, $ctrl, $policy, $months, $l, $context ) {
 			'details' => 'Personal data processing details',
 			'basis'   => 'Legal basis:', 'law' => 'Law No. 27 of 2022 on Personal Data Protection (UU PDP).',
 			'purpose' => 'Purpose:',
-			'data'    => 'Data:', 'extra' => 'time of sending, the page you sent it from, and your IP address in hashed form for spam protection (deleted after 1 hour).',
+			'data'    => 'Data:', 'extra' => 'time of sending, the page you sent it from, and your IP and e-mail address in hashed form for spam protection (deleted within 24 hours).',
 			'recv'    => 'Recipients:', 'recv_t' => 'our team; this website’s hosting and e-mail providers as processors. Your data is never sold.',
 			'ret'     => 'Retention & processing period:', 'ret_t' => 'kept for at most %d months from sending, or until you withdraw consent / ask for deletion, then deleted automatically.',
 			'rights'  => 'Your rights:', 'rights_t' => 'to be informed, to access and get a copy, to correct, to delete, to withdraw consent, to restrict or object to processing, and to complain (Articles 5–14). We reply within 3 x 24 hours.',
@@ -111,7 +111,7 @@ function bagus_pdp_notice_lang( $ctx, $ctrl, $policy, $months, $l, $context ) {
 			'details' => 'Rincian pemrosesan data pribadi',
 			'basis'   => 'Dasar pemrosesan:', 'law' => 'UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.',
 			'purpose' => 'Tujuan:',
-			'data'    => 'Jenis & rincian data:', 'extra' => 'waktu pengiriman, halaman asal, dan alamat IP dalam bentuk tersamar untuk pencegahan spam (dihapus setelah 1 jam).',
+			'data'    => 'Jenis & rincian data:', 'extra' => 'waktu pengiriman, halaman asal, dan alamat IP serta email dalam bentuk tersamar untuk pencegahan spam (dihapus dalam 24 jam).',
 			'recv'    => 'Penerima:', 'recv_t' => 'tim kami; penyedia hosting dan email situs ini sebagai prosesor. Data tidak dijual.',
 			'ret'     => 'Masa retensi & jangka waktu pemrosesan:', 'ret_t' => 'disimpan paling lama %d bulan sejak dikirim, atau sampai Anda menarik persetujuan / meminta penghapusan, lalu dihapus otomatis.',
 			'rights'  => 'Hak Anda:', 'rights_t' => 'mendapat informasi, mengakses dan memperoleh salinan, memperbaiki, menghapus, menarik persetujuan, membatasi atau menolak pemrosesan, serta mengajukan keberatan (Pasal 5–14). Permintaan dijawab paling lambat 3 x 24 jam.',
@@ -248,7 +248,7 @@ add_action(
 			return;
 		}
 		$limit = strtotime( '-' . bagus_pdp_retention() . ' months', current_time( 'timestamp' ) ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp
-		$keep  = array_values( array_filter( $leads, fn( $l ) => strtotime( (string) ( $l['date'] ?? '' ) ) >= $limit ) );
+		$keep  = bagus_leads_trim( array_values( array_filter( $leads, fn( $l ) => strtotime( (string) ( $l['date'] ?? '' ) ) >= $limit ) ) );
 		if ( count( $keep ) !== count( $leads ) ) {
 			update_option( 'bagus_leads', $keep, false );
 		}
@@ -321,7 +321,7 @@ add_action(
 		$ctrl = bagus_pdp_controller();
 		$text = '<h2>Formulir di situs ini</h2><p>' . sprintf(
 			/* translators: 1: controller, 2: months */
-			esc_html__( 'Formulir kontak, unduhan materi dan newsletter dikelola oleh %1$s sebagai Pengendali Data Pribadi. Data (nama, email, isi pesan, bukti persetujuan) disimpan di server situs ini paling lama %2$d bulan lalu dihapus otomatis, dan dikirim ke email tim kami. Alamat IP disimpan dalam bentuk tersamar selama 1 jam untuk mencegah spam.', 'bagus' ),
+			esc_html__( 'Formulir kontak, unduhan materi dan newsletter dikelola oleh %1$s sebagai Pengendali Data Pribadi. Data (nama, email, isi pesan, bukti persetujuan) disimpan di server situs ini paling lama %2$d bulan lalu dihapus otomatis, dan dikirim ke email tim kami. Alamat IP dan email disimpan dalam bentuk tersamar paling lama 24 jam untuk mencegah spam; pesan yang diduga spam dihapus setelah 30 hari.', 'bagus' ),
 			esc_html( $ctrl['name'] ),
 			(int) bagus_pdp_retention()
 		) . '</p><h2>Layanan pihak ketiga</h2><p>' . esc_html__( 'Tombol WhatsApp membuka layanan WhatsApp (Meta Platforms) dan video YouTube (Google) yang dapat memproses data Anda di luar Indonesia (Pasal 56). Pemesanan kamar diproses oleh mesin pemesanan kami. Huruf (font) dimuat dari server situs ini sendiri. Analitik hanya aktif setelah Anda menyetujuinya melalui banner cookie.', 'bagus' ) . '</p><h2>Hak Anda</h2><p>' . sprintf(

@@ -195,6 +195,11 @@ add_action(
 	2
 );
 
+/** Query part: everything but spam (also entries without a status). */
+function bagus_forms_not_spam() {
+	return array( 'relation' => 'OR', array( 'key' => '_bf_status', 'value' => 'spam', 'compare' => '!=' ), array( 'key' => '_bf_status', 'compare' => 'NOT EXISTS' ) );
+}
+
 /** Status + form filters and CSV export button. */
 add_action(
 	'restrict_manage_posts',
@@ -203,7 +208,7 @@ add_action(
 			return;
 		}
 		$cur = isset( $_GET['bf_status'] ) ? sanitize_key( $_GET['bf_status'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		echo '<select name="bf_status"><option value="">' . esc_html__( 'All statuses', 'bagus-forms' ) . '</option>';
+		echo '<select name="bf_status"><option value="">' . esc_html__( 'All except spam', 'bagus-forms' ) . '</option>';
 		foreach ( bagus_forms_statuses() as $k => $l ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $cur, $k, false ) . '>' . esc_html( $l ) . '</option>';
 		}
@@ -216,6 +221,9 @@ add_action(
 	function ( $q ) {
 		if ( is_admin() && $q->is_main_query() && 'bagus_entry' === $q->get( 'post_type' ) && ! empty( $_GET['bf_status'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$q->set( 'meta_query', array( array( 'key' => '_bf_status', 'value' => sanitize_key( $_GET['bf_status'] ) ) ) ); // phpcs:ignore
+		}
+		if ( is_admin() && $q->is_main_query() && 'bagus_entry' === $q->get( 'post_type' ) && empty( $_GET['bf_status'] ) && ! $q->is_search() ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$q->set( 'meta_query', array( bagus_forms_not_spam() ) ); // phpcs:ignore
 		}
 		if ( is_admin() && $q->is_main_query() && 'bagus_entry' === $q->get( 'post_type' ) && $q->is_search() ) {
 			// Also search the e-mail and request number.
@@ -236,6 +244,8 @@ add_action(
 		$args = array( 'post_type' => 'bagus_entry', 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => 'date', 'order' => 'DESC' );
 		if ( ! empty( $_GET['bf_status'] ) ) {
 			$args['meta_query'] = array( array( 'key' => '_bf_status', 'value' => sanitize_key( $_GET['bf_status'] ) ) ); // phpcs:ignore
+		} else {
+			$args['meta_query'] = array( bagus_forms_not_spam() ); // phpcs:ignore
 		}
 		$rows = array();
 		$cols = array();

@@ -3,6 +3,7 @@
  * slideshows, scroll-spy chips, read-more, booking & lead forms, welcome sheet.
  */
 
+import { guard, guardReady, guardReset } from './guard.js';
 import { reducedMotion } from './motion.js';
 import { attachPill } from './pill.js';
 import { hydrate, isReady } from './loader.js';
@@ -229,14 +230,24 @@ export function initBookingForms() {
 export function initLeadForms() {
 	document.querySelectorAll('[data-lead-form]:not([data-bound])').forEach((form) => {
 		form.dataset.bound = '1';
+		if (form.dataset.ajax && window.fetch) guard(form, form.dataset.ajax);
 		form.addEventListener('submit', async (e) => {
 			if (!form.dataset.ajax || !window.fetch) return;
 			e.preventDefault();
+			if (form.classList.contains('is-busy')) return;
 			const msg = form.querySelector('.lead-form__msg');
 			form.classList.add('is-busy');
 			try {
-				const res = await fetch(form.dataset.ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' });
-				const data = await res.json();
+				const send = async () => {
+					await guardReady(form, form.dataset.ajax);
+					return (await fetch(form.dataset.ajax, { method: 'POST', body: new FormData(form), credentials: 'same-origin' })).json();
+				};
+				let data = await send();
+				if (data.retry) { // token too old or already used: once more with a new one
+					guardReset(form);
+					data = await send();
+				}
+				if (data.ok) guardReset(form);
 				msg.textContent = data.message || '';
 				if (data.ok) {
 					form.reset();

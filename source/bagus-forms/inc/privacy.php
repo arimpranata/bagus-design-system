@@ -28,7 +28,18 @@ add_action(
 				'date_query'     => array( array( 'before' => max( 1, (int) bagus_forms_option( 'retention' ) ) . ' months ago' ) ),
 			)
 		);
-		foreach ( $ids as $id ) {
+		$spam = get_posts(
+			array(
+				'post_type'      => 'bagus_entry',
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'posts_per_page' => 200,
+				'date_query'     => array( array( 'before' => '30 days ago' ) ),
+				'meta_key'       => '_bf_status', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => 'spam', // phpcs:ignore WordPress.DB.SlowDBQuery
+			)
+		);
+		foreach ( array_unique( array_merge( $ids, $spam ) ) as $id ) {
 			wp_delete_post( $id, true );
 		}
 	}

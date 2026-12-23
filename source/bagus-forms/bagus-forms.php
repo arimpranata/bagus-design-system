@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bagus Booking Forms
  * Description:       Interactive enquiry & simple booking forms (group retreat, wedding, meeting, event, stay) that keep every request in WordPress. Step-by-step form, live summary, reference number, e-mail notice and guest confirmation, entry list with status and CSV export, UU PDP notice, consent proof, retention and Export/Erase Personal Data.
- * Version:           1.2.1
+ * Version:           1.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Lightandpulse Studio
@@ -14,15 +14,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BAGUS_FORMS_VERSION', '1.2.1' );
+define( 'BAGUS_FORMS_VERSION', '1.3.0' );
 define( 'BAGUS_FORMS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BAGUS_FORMS_URL', plugin_dir_url( __FILE__ ) );
 /** Version of the privacy notice text, stored with every entry (UU PDP Pasal 24). */
-define( 'BAGUS_FORMS_NOTICE_VERSION', '2026-11-29' );
+define( 'BAGUS_FORMS_NOTICE_VERSION', '2026-12-23' );
 /** Capability that lets a user read booking entries (personal data). */
 define( 'BAGUS_FORMS_CAP', 'bagus_view_entries' );
 
 require BAGUS_FORMS_DIR . 'inc/mailer.php';
+if ( ! function_exists( 'bagus_guard_gate' ) ) { // Same file as in the Bagus theme.
+	require BAGUS_FORMS_DIR . 'inc/guard.php';
+}
 require BAGUS_FORMS_DIR . 'inc/fields.php';
 require BAGUS_FORMS_DIR . 'inc/templates.php';
 require BAGUS_FORMS_DIR . 'inc/post-types.php';
