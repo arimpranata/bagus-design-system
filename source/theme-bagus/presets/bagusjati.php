@@ -75,11 +75,12 @@ return array(
 		array(
 			'title' => 'Bali Marathon',
 			'image' => 'events-2027/bali-marathon',
-			'start' => '2027-05-18',
-			'dates' => '18 May 2027 · Gianyar Regency',
+			'start' => '', // Listed last until the organiser announces the date.
+			'end' => '2027-12-31',
+			'dates' => 'Date to be announced · Gianyar Regency',
 			'place' => 'Gianyar, Bali',
 			'more' => 'https://www.maybank.co.id/maybank-marathon',
-			'runs' => array(), // Date from the poster, not confirmed by the organiser.
+			'runs' => array(),
 		),
 		array(
 			'title' => 'Ubud Food Festival',
