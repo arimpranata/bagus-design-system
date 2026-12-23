@@ -12,6 +12,7 @@
 
 import { reducedMotion } from './motion.js';
 import { attachPill } from './pill.js';
+import { hydrate } from './loader.js';
 
 const behavior = () => (reducedMotion() ? 'instant' : 'smooth');
 
@@ -44,8 +45,20 @@ export function initCarousel(root) {
 		return b;
 	});
 
-	// Photo sliders (villa cards …) get the morphing-pill dots.
-	if (markerNav && (root.classList.contains('carousel--media') || root.closest('.sheet--welcome'))) attachPill(markerNav);
+	if (markerNav) attachPill(markerNav);
+
+	// Photos after the first load when the slider comes near the screen: the shown one and its neighbours.
+	let near = false;
+	const loadAround = (i) => {
+		if (!near) return;
+		[i, i + 1, i - 1].forEach((k) => slides[k]?.querySelectorAll('img[data-src]').forEach(hydrate));
+	};
+	new IntersectionObserver(([e], io) => {
+		if (!e.isIntersecting) return;
+		io.disconnect();
+		near = true;
+		loadAround(Math.max(0, current));
+	}, { rootMargin: '300px 0px' }).observe(root);
 
 	let pending = null; // target index of a scripted scroll in flight
 	let current = -1;
@@ -86,6 +99,7 @@ export function initCarousel(root) {
 		if (i === current) return;
 		current = i;
 		markers.forEach((m, k) => m.setAttribute('aria-current', k === i ? 'true' : 'false'));
+		loadAround(i);
 	}
 
 	function go(i) {

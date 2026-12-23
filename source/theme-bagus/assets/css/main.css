@@ -1849,7 +1849,7 @@ body:has(.site-main) { isolation: isolate; }
 .villa-card__count { z-index: 3; }
 
 /* ---- Round 34: "Morphing Pill" dots on every photo slider, centred ---- */
-.mpill { --mpill-dot: 7px; --mpill-w: 22px; position: relative; display: inline-flex !important; align-items: center; gap: 0; padding: 5px 8px; border-radius: 999px;
+.mpill { --mpill-dot: 7px; --mpill-w: 22px; position: relative; display: flex; width: max-content; align-items: center; gap: 0; padding: 5px 8px; border-radius: 999px;
 	background: rgb(20 20 18 / .28); border: 1px solid rgb(255 255 255 / .28); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
 	box-shadow: 0 6px 18px -8px rgb(0 0 0 / .45); filter: none !important; color: #fff; isolation: isolate; }
 .mpill button { position: relative; z-index: 1; width: 18px !important; height: 18px !important; padding: 0 !important; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; }
@@ -2138,3 +2138,30 @@ body:has(.site-main) { isolation: isolate; }
 .pdp-modal a { color: var(--c-primary-text, var(--c-primary)); text-decoration: underline; }
 .pdp-modal__policy { margin: 0; }
 .site-footer .pdp-modal { opacity: 1; color: var(--c-ink, #2b2824); }
+
+/* ===== 1.21.0: dots in a dark capsule with a counter, on every slider ===== */
+.mpill, .mpill:has(button:nth-child(12)) { --mpill-dot: 7px; --mpill-w: 17px; }
+.mpill { padding: 6px 14px 6px 10px; border: 0; color: #fff; box-shadow: none; background: color-mix(in oklab, color-mix(in oklab, var(--c-primary) 22%, #120d0b) 74%, transparent) !important; }
+.mpill button, .mpill:has(button:nth-child(12)) button { width: 20px !important; height: 20px !important; }
+.mpill__blob { box-shadow: none; }
+.mpill__count { margin-left: 8px; font-size: .84rem; line-height: 20px; letter-spacing: .02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Under a row of cards the capsule sits centred below it. */
+.carousel:not(.carousel--media) > .carousel__markers.mpill { width: max-content; max-width: 100%; margin-inline: auto; }
+/* Villa cards: the photo count is already in the other corner. */
+.villa-card .mpill, .villa-card .mpill:has(button:nth-child(12)) { --mpill-w: 14px; }
+.villa-card .mpill { padding: 4px 8px; }
+.villa-card .mpill button, .villa-card .mpill:has(button:nth-child(12)) button { width: 16px !important; }
+.villa-card .mpill__count { display: none; }
+
+/* ===== 1.21.0: shimmer + spinner until a slider / gallery picture is in ===== */
+.img-wait { position: relative; overflow: hidden; background: color-mix(in oklab, var(--c-primary) 10%, #eee9e0); }
+.img-wait img { opacity: 0 !important; }
+.img-wait::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, transparent 25%, rgb(255 255 255 / .5) 50%, transparent 75%); animation: img-shimmer 1.4s linear infinite; }
+.img-wait::after, .kenburns.is-buffering::after { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; pointer-events: none; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--c-primary) 25%, transparent); border-top-color: var(--c-primary); animation: bagus-spin .8s linear infinite; }
+.kenburns.is-buffering::after, .lightbox__item.img-wait::after { border-color: rgb(255 255 255 / .3); border-top-color: #fff; }
+.lightbox__item.img-wait { background: transparent; }
+.lightbox__item.img-wait::before { content: none; }
+.img-in img { animation: img-in .45s var(--ease) backwards; }
+@keyframes img-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes img-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .img-wait::before { content: none; } .img-wait::after, .kenburns.is-buffering::after { animation-duration: 2.4s; } .img-in img { animation: none; } }

@@ -207,8 +207,10 @@ add_action(
 			wp_enqueue_style( 'bagus-fonts', $fonts_url, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		}
 
-		$css = BAGUS_DIR . '/assets/css/main.css';
-		wp_enqueue_style( 'bagus', BAGUS_URI . '/assets/css/main.css?b=' . ( file_exists( $css ) ? filemtime( $css ) : BAGUS_VERSION ), array(), BAGUS_VERSION . '.' . ( file_exists( $css ) ? filemtime( $css ) : '' ) );
+		// main.min.css is built from main.css with `npx esbuild assets/css/main.css --minify --outfile=assets/css/main.min.css`.
+		$css_file = file_exists( BAGUS_DIR . '/assets/css/main.min.css' ) ? 'main.min.css' : 'main.css';
+		$css      = BAGUS_DIR . '/assets/css/' . $css_file;
+		wp_enqueue_style( 'bagus', BAGUS_URI . '/assets/css/' . $css_file . '?b=' . ( file_exists( $css ) ? filemtime( $css ) : BAGUS_VERSION ), array(), BAGUS_VERSION . '.' . ( file_exists( $css ) ? filemtime( $css ) : '' ) );
 		$bg = bagus_page_bg();
 		wp_add_inline_style( 'bagus', bagus_fonts_css() . bagus_tokens_css() . ( $bg ? sprintf( ':root{--page-bg:url("%1$s");--page-bg-m:url("%2$s")}', esc_url( $bg[0] ), esc_url( $bg[1] ) ) : '' ) );
 

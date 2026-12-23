@@ -16,7 +16,7 @@ $d = $args['data'];
 			foreach ( $d['images'] as $i => $img ) {
 				$full     = bagus_image_attrs( $img['src'], 'full' )['src'];
 				$slides[] = '<figure class="media-slide"><a href="' . esc_url( $full ) . '" data-lightbox-item aria-label="' . esc_attr__( 'View larger image', 'bagus' ) . '">'
-					. bagus_img( $img['src'], $img['alt'], array( 'sizes' => '(min-width: 1024px) 45vw, 100vw' ) + ( $i ? array( 'fetchpriority' => 'low' ) : array() ) )
+					. bagus_img( $img['src'], $img['alt'], array( 'sizes' => '(min-width: 1024px) 45vw, 100vw' ) )
 					. '</a></figure>';
 			}
 			bagus_carousel( $d['kicker'], $slides, array( 'variant' => 'media', 'autoplay' => 3000, 'lightbox' => true ) );

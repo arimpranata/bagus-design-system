@@ -4,6 +4,7 @@
  */
 
 import { reducedMotion } from './motion.js';
+import { waitFor } from './loader.js';
 
 export function initLightbox() {
 	const dialog = document.getElementById('lightbox');
@@ -31,6 +32,7 @@ export function initLightbox() {
 				img.decoding = 'async';
 				if (Math.abs(i - start) > 1) img.loading = 'lazy';
 				fig.append(img);
+				waitFor(img, fig);
 				return fig;
 			})
 		);
