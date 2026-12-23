@@ -354,11 +354,11 @@ return array(
 		'title'    => 'Bagus Discovery',
 		'subtitle' => 'FOR QUALITY AND DIVERSITY',
 		'items'    => array(
-			array( 'name' => 'PURI BAGUS MANGGIS', 'text' => 'A Villa Resort in a Balinese Village', 'url' => 'http://www.puribagusmanggis.com', 'image' => $u . '2024/06/bagus-manggis.jpg' ),
-			array( 'name' => 'PURI BAGUS CANDIDASA', 'text' => 'Beach Dive Resort & Yoga Meditation Retreat', 'url' => 'http://www.puribaguscandidasa.com', 'image' => $u . '2024/06/candidasa.jpg' ),
+			array( 'name' => 'PURI BAGUS MANGGIS', 'text' => 'A Hidden Gem Retreat', 'url' => 'http://www.puribagusmanggis.com', 'image' => $u . '2024/06/bagus-manggis.jpg' ),
+			array( 'name' => 'PURI BAGUS CANDIDASA', 'text' => 'Dive Center & Beach Retreat', 'url' => 'http://www.puribaguscandidasa.com', 'image' => $u . '2024/06/candidasa.jpg' ),
 			array( 'name' => 'BAGUS AGRO PELAGA', 'text' => 'Wellness Farm Resort & Lifestyle Retreat', 'url' => 'http://www.bagusagropelaga.com', 'image' => $u . '2024/06/pelaga.jpg' ),
-			array( 'name' => 'PURI BAGUS LOVINA', 'text' => 'Spa Beach Resort & Yoga Meditation Retreat', 'url' => 'http://www.puribaguslovina.com', 'image' => $u . '2024/06/lovina.jpg' ),
-			array( 'name' => 'BAGUS JATI', 'text' => 'Health & Wellbeing Retreat Resort', 'url' => 'http://bagusjati.com', 'image' => $u . '2024/06/7-5.jpg' ),
+			array( 'name' => 'PURI BAGUS LOVINA', 'text' => 'Spa & Beach Retreat', 'url' => 'http://www.puribaguslovina.com', 'image' => $u . '2024/06/lovina.jpg' ),
+			array( 'name' => 'BAGUS JATI', 'text' => 'Health & Wellbeing Retreat', 'url' => 'http://bagusjati.com', 'image' => $u . '2024/06/7-5.jpg' ),
 		),
 	),
 

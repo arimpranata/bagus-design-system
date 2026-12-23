@@ -1,6 +1,6 @@
 <?php
 /**
- * Content preset: Puri Bagus Lovina — Spa Beach Resort & Yoga Meditation Retreat.
+ * Content preset: Puri Bagus Lovina — Spa & Beach Retreat.
  *
  * Texts, images, links and menu carried over from the live puribaguslovina.com homepage
  * (extracted automatically; check and adjust in this file or in the Customizer).
@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'page_bg' => 'leaves', // Same fixed page background as bagusjati.com.
-	'label' => 'Puri Bagus Lovina — Spa Beach Resort & Yoga Meditation Retreat',
+	'label' => 'Puri Bagus Lovina — Spa & Beach Retreat',
 	'colors' => array(
 		'primary' => '#004F58',
 		'secondary' => '#004F58',
@@ -625,13 +625,13 @@ return array(
 		'items' => array(
 			array(
 				'name' => 'PURI BAGUS MANGGIS',
-				'text' => 'A Villa Resort in a Balinese Village',
+				'text' => 'A Hidden Gem Retreat',
 				'url' => 'http://www.puribagusmanggis.com/',
 				'image' => 'https://bagusjati.com/wp-content/uploads/2024/06/bagus-manggis.jpg',
 			),
 			array(
 				'name' => 'PURI BAGUS CANDIDASA',
-				'text' => 'Beach Dive Resort & Yoga MeditationRetreat',
+				'text' => 'Dive Center & Beach Retreat',
 				'url' => 'https://www.puribaguscandidasa.com/',
 				'image' => 'https://bagusjati.com/wp-content/uploads/2024/06/candidasa.jpg',
 			),
@@ -643,13 +643,13 @@ return array(
 			),
 			array(
 				'name' => 'PURI BAGUS LOVINA',
-				'text' => 'Spa Beach Resort & Yoga MeditationRetreat',
+				'text' => 'Spa & Beach Retreat',
 				'url' => 'https://www.puribaguslovina.com/',
 				'image' => 'https://bagusjati.com/wp-content/uploads/2024/06/lovina.jpg',
 			),
 			array(
 				'name' => 'BAGUS JATI',
-				'text' => 'Health & Wellbeing Retreat Resort',
+				'text' => 'Health & Wellbeing Retreat',
 				'url' => 'https://bagusjati.com/',
 				'image' => 'https://bagusjati.com/wp-content/uploads/2024/06/7-5.jpg',
 			),

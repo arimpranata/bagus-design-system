@@ -687,13 +687,13 @@ return array(
 		'items' => array(
 			array(
 				'name' => 'PURI BAGUS MANGGIS',
-				'text' => 'A Villa Resort in a Balinese Village',
+				'text' => 'A Hidden Gem Retreat',
 				'url' => 'http://www.puribagusmanggis.com/',
 				'image' => 'https://bagusagropelaga.com/storage/bagus-manggis-1.jpg',
 			),
 			array(
 				'name' => 'PURI BAGUS CANDIDASA',
-				'text' => 'Beach Dive Resort & Yoga Meditation Retreat',
+				'text' => 'Dive Center & Beach Retreat',
 				'url' => 'http://www.puribaguscandidasa.com/',
 				'image' => 'https://bagusagropelaga.com/storage/candidasa-1.jpg',
 			),
@@ -705,13 +705,13 @@ return array(
 			),
 			array(
 				'name' => 'PURI BAGUS LOVINA',
-				'text' => 'Spa Beach Resort & Yoga Meditation Retreat',
+				'text' => 'Spa & Beach Retreat',
 				'url' => 'http://www.puribaguslovina.com/',
 				'image' => 'https://bagusjati.com/wp-content/uploads/2024/06/lovina.jpg',
 			),
 			array(
 				'name' => 'BAGUS JATI',
-				'text' => 'Health & Wellbeing Retreat Resort',
+				'text' => 'Health & Wellbeing Retreat',
 				'url' => 'http://www.bagusjati.com/',
 				'image' => 'https://bagusjati.com/wp-content/uploads/2024/06/7-5.jpg',
 			),
