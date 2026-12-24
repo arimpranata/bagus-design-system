@@ -31,7 +31,7 @@ return array(
 	'contact' => array(
 		'reserve_url' => 'https://reserveonline.id/s/6920288',
 		'reserve_url_menu' => 'https://reserveonline.id/s/6A02F6B',
-		'whatsapp_url' => 'https://wa.me/6287767078786?text=Hello,%20I%20am%20interested%20in%20the%20November%20Special%20Offer,%20please%20share%20the%20information',
+		'whatsapp_url' => 'https://wa.me/6287767078786?text=Hello%20Puri%20Bagus%20Lovina,%20I%20would%20like%20to%20know%20more%20about%20your%20resort%20and%20current%20offers.%20Thank%20you',
 		'map_url' => 'https://maps.app.goo.gl/HxbWFzoGpFzUNWgr8',
 		'contact_url' => 'https://puribaguslovina.com/contact-us/',
 		'tour_url' => '',
@@ -247,7 +247,7 @@ return array(
 			array(
 				'label' => 'WhatsApp',
 				'icon' => 'whatsapp',
-				'url' => 'https://wa.me/6287767078786?text=Hello,%20I%20am%20interested%20in%20the%20November%20Special%20Offer,%20please%20share%20the%20information',
+				'url' => 'https://wa.me/6287767078786?text=Hello%20Puri%20Bagus%20Lovina,%20I%20would%20like%20to%20know%20more%20about%20your%20resort%20and%20current%20offers.%20Thank%20you',
 			),
 			array(
 				'label' => 'Location',
