@@ -31,7 +31,7 @@ return array(
 	'contact' => array(
 		'reserve_url' => 'https://reserveonline.id/s/6920288',
 		'reserve_url_menu' => 'https://reserveonline.id/s/6A02F6B',
-		'whatsapp_url' => 'https://wa.me/6281288684070?text=Hello,%20I%20am%20interested%20in%20the%20November%20Special%20Offer,%20please%20share%20the%20information',
+		'whatsapp_url' => 'https://wa.me/6287767078786?text=Hello,%20I%20am%20interested%20in%20the%20November%20Special%20Offer,%20please%20share%20the%20information',
 		'map_url' => 'https://maps.app.goo.gl/HxbWFzoGpFzUNWgr8',
 		'contact_url' => 'https://puribaguslovina.com/contact-us/',
 		'tour_url' => '',
@@ -247,7 +247,7 @@ return array(
 			array(
 				'label' => 'WhatsApp',
 				'icon' => 'whatsapp',
-				'url' => 'https://wa.me/6281288684070?text=Hello,%20I%20am%20interested%20in%20the%20November%20Special%20Offer,%20please%20share%20the%20information',
+				'url' => 'https://wa.me/6287767078786?text=Hello,%20I%20am%20interested%20in%20the%20November%20Special%20Offer,%20please%20share%20the%20information',
 			),
 			array(
 				'label' => 'Location',
@@ -674,7 +674,7 @@ return array(
 			),
 			array(
 				'label' => 'Chat With Us',
-				'url' => 'https://api.whatsapp.com/send/?phone=6281288684070&text&type=phone_number&app_absent=0',
+				'url' => 'https://api.whatsapp.com/send/?phone=6287767078786&text&type=phone_number&app_absent=0',
 				'style' => 'ghost',
 			),
 			array(
